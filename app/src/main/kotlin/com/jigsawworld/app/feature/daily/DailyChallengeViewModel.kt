@@ -4,12 +4,10 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.jigsawworld.app.JigsawApplication
-import com.jigsawworld.app.domain.DailyChallenge
 import com.jigsawworld.app.domain.DailyDates
-import java.text.DateFormat
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.jigsawworld.app.domain.DailyDayState
+import com.jigsawworld.app.domain.DailyPuzzleSpec
+import com.jigsawworld.app.domain.MonthlyDaily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,29 +16,39 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-data class DailyDay(
-    val isoDate: String,
-    val letter: String,
-    val completed: Boolean,
-    val isToday: Boolean,
+/** One calendar cell in the monthly daily grid. */
+data class DailyCalendarDay(
+    val spec: DailyPuzzleSpec,
+    val state: DailyDayState,
+    val stars: Int = 0,
+    val elapsedMillis: Long = 0L,
 )
 
 data class DailyUiState(
     val loading: Boolean = true,
     val error: String? = null,
-    val isoDate: String = "",
-    val dateLabel: String = "",
-    val collectionTitle: String = "",
-    val levelLabel: String = "",
-    val pieceCount: Int = 0,
-    val imagePath: String = "",
-    val done: Boolean = false,
-    val elapsedMillis: Long = 0L,
-    val stars: Int = 0,
+    val year: Int = 0,
+    val month: Int = 0,
+    val monthName: String = "",
+    val today: DailyPuzzleSpec? = null,
+    val todayState: DailyDayState = DailyDayState.TODAY,
+    val days: List<DailyCalendarDay> = emptyList(),
+    val completedCount: Int = 0,
+    val totalDays: Int = 0,
     val streak: Int = 0,
-    val week: List<DailyDay> = emptyList(),
+    val longestStreak: Int = 0,
+    val coinBalance: Int = 0,
+    val monthlyRewardCoins: Int = 0,
 )
 
+/**
+ * Monthly Daily Challenge calendar: only the current month's generated set
+ * (28-31 hard puzzles) is shown; on the 1st the old month is gone. Only
+ * today's puzzle is unlocked — missed past days and future days stay
+ * locked, completed days show their check/stars. Streak counts consecutive
+ * completed dates across month boundaries. Completing every date of the
+ * month awards +1000 coins once (claimed in MonthlyRewardStore).
+ */
 class DailyChallengeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val container = (application as JigsawApplication).container
@@ -50,38 +58,65 @@ class DailyChallengeViewModel(application: Application) : AndroidViewModel(appli
     fun refresh() {
         viewModelScope.launch {
             try {
-                val catalog = container.catalogRepository.load()
-                val today = DailyDates.todayEpochDay()
-                val todayIso = DailyDates.isoDate(today)
-                val level = DailyChallenge.levelFor(catalog, today)
-                val key = DailyChallenge.challengeKey(catalog, today)
-                val result = withContext(Dispatchers.IO) { container.dailyStore.find(key) }
-                val completedDays = withContext(Dispatchers.IO) {
-                    container.dailyStore.list().mapNotNull { DailyDates.fromIso(it.isoDate) }.toSet()
+                val todayEpoch = DailyDates.todayEpochDay()
+                val todayCivil = DailyDates.civil(todayEpoch)
+                val specs = MonthlyDaily.specsForMonth(todayCivil.year, todayCivil.month)
+                val todaySpec = MonthlyDaily.specFor(todayEpoch)
+
+                val result = withContext(Dispatchers.IO) {
+                    val records = container.dailyStore.list()
+                    val completedDays = records
+                        .mapNotNull { DailyDates.fromIso(it.isoDate) }
+                        .toSet()
+                    val byIso = records.associateBy { it.isoDate }
+                    // Reconcile the monthly reward: if every date is
+                    // complete but the +1000 was never claimed (e.g. the
+                    // app closed during the final completion), claim and
+                    // award it here — still exactly once per month.
+                    var monthlyReward = 0
+                    var balance = container.coinStore.balance()
+                    if (MonthlyDaily.isMonthComplete(completedDays, todayCivil.year, todayCivil.month) &&
+                        container.monthlyRewardStore.claim(
+                            MonthlyDaily.monthKey(todayCivil.year, todayCivil.month),
+                            System.currentTimeMillis(),
+                        )
+                    ) {
+                        monthlyReward = MonthlyDaily.MONTHLY_REWARD_COINS
+                        balance = container.coinStore.awardCoins(monthlyReward)
+                    }
+                    Triple(completedDays, byIso, monthlyReward to balance)
                 }
-                val week = DailyDates.weekEpochDays(today).map { day ->
-                    DailyDay(
-                        isoDate = DailyDates.isoDate(day),
-                        letter = weekdayLetter(day),
-                        completed = day in completedDays,
-                        isToday = day == today,
+                val (completedDays, byIso, rewardAndBalance) = result
+                val (monthlyReward, balance) = rewardAndBalance
+
+                val days = specs.map { spec ->
+                    val epoch = DailyDates.toEpochDay(spec.year, spec.month, spec.day)
+                    val record = byIso[spec.isoDate]
+                    DailyCalendarDay(
+                        spec = spec,
+                        state = MonthlyDaily.stateFor(epoch, todayEpoch, completedDays),
+                        stars = record?.stars ?: 0,
+                        elapsedMillis = record?.elapsedMillis ?: 0L,
                     )
                 }
                 _state.update {
                     it.copy(
                         loading = false,
                         error = null,
-                        isoDate = todayIso,
-                        dateLabel = longDate(todayIso),
-                        collectionTitle = level.collectionTitle,
-                        levelLabel = "L${level.number} - ${level.title}",
-                        pieceCount = level.pieceCount,
-                        imagePath = level.imagePath,
-                        done = result != null,
-                        elapsedMillis = result?.elapsedMillis ?: 0L,
-                        stars = result?.stars ?: 0,
-                        streak = DailyDates.streakDays(completedDays, today),
-                        week = week,
+                        year = todayCivil.year,
+                        month = todayCivil.month,
+                        monthName = MonthlyDaily.monthName(todayCivil.month),
+                        today = todaySpec,
+                        todayState = MonthlyDaily.stateFor(todayEpoch, todayEpoch, completedDays),
+                        days = days,
+                        completedCount = MonthlyDaily.completedInMonth(
+                            completedDays, todayCivil.year, todayCivil.month,
+                        ),
+                        totalDays = specs.size,
+                        streak = DailyDates.streakDays(completedDays, todayEpoch),
+                        longestStreak = DailyDates.longestStreakDays(completedDays),
+                        coinBalance = balance,
+                        monthlyRewardCoins = monthlyReward,
                     )
                 }
             } catch (error: Exception) {
@@ -90,19 +125,5 @@ class DailyChallengeViewModel(application: Application) : AndroidViewModel(appli
                 }
             }
         }
-    }
-
-    private fun parse(iso: String): Date? = runCatching {
-        SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).parse(iso)
-    }.getOrNull()
-
-    private fun longDate(iso: String): String {
-        val date = parse(iso) ?: return iso
-        return DateFormat.getDateInstance(DateFormat.FULL).format(date)
-    }
-
-    private fun weekdayLetter(epochDay: Long): String {
-        val date = parse(DailyDates.isoDate(epochDay)) ?: return ""
-        return SimpleDateFormat("EEEEE", Locale.getDefault()).format(date)
     }
 }

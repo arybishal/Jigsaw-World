@@ -1,5 +1,6 @@
 package com.jigsawworld.gameengine.session
 
+import com.jigsawworld.gameengine.geometry.Vec2
 import com.jigsawworld.gameengine.grid.Grid
 import com.jigsawworld.gameengine.model.PuzzleConfig
 import com.jigsawworld.gameengine.model.PuzzleSourceType
@@ -9,7 +10,9 @@ import com.jigsawworld.gameengine.model.PuzzleSourceType
  * restore logic is testable without Room or Android.
  *
  * Format: one `key=value` pair per line. Values may not contain a newline.
- * The tray order and placed set are comma-separated integers.
+ * The tray order and placed set are comma-separated integers. Free board
+ * pieces are `free=id:x:y;id:x:y` in draw order; the line is optional so
+ * snapshots saved before free placement still restore.
  */
 data class SessionSnapshot(
     val puzzleId: String,
@@ -20,6 +23,7 @@ data class SessionSnapshot(
     val seed: Long,
     val trayOrder: List<Int>,
     val placedPieceIds: Set<Int>,
+    val freePositions: Map<Int, Vec2> = emptyMap(),
     val elapsedMillis: Long,
     val hintsUsed: Int,
     val status: SessionStatus,
@@ -30,6 +34,15 @@ data class SessionSnapshot(
         require(trayOrder.toSet().size == trayOrder.size) { "tray order contains duplicates" }
         require(trayOrder.all { it in 0 until rows * columns }) { "tray order contains an unknown piece" }
         require(placedPieceIds.all { it in 0 until rows * columns }) { "placed set contains an unknown piece" }
+        require(freePositions.keys.all { it in 0 until rows * columns }) { "free positions contain an unknown piece" }
+        require(freePositions.keys.none { it in placedPieceIds }) { "a locked piece cannot also be free" }
+        require(
+            freePositions.values.all {
+                it.x.isFinite() && it.y.isFinite() &&
+                    it.x in 0.0..(columns - 1).toDouble() &&
+                    it.y in 0.0..(rows - 1).toDouble()
+            },
+        ) { "free position outside the board" }
         require(elapsedMillis >= 0L) { "elapsedMillis must not be negative" }
         require(hintsUsed >= 0) { "hintsUsed must not be negative" }
         require(!puzzleId.contains('\n')) { "puzzleId must be a single line" }
@@ -50,6 +63,7 @@ data class SessionSnapshot(
         config = toConfig(),
         trayOrder = trayOrder,
         placedPieceIds = placedPieceIds,
+        freePositions = freePositions,
         elapsedMillis = elapsedMillis,
         hintsUsed = hintsUsed,
         status = status,
@@ -65,6 +79,9 @@ data class SessionSnapshot(
         appendLine("seed=$seed")
         appendLine("trayOrder=${trayOrder.joinToString(",")}")
         appendLine("placed=${placedPieceIds.sorted().joinToString(",")}")
+        appendLine(
+            "free=" + freePositions.entries.joinToString(";") { (id, pos) -> "$id:${pos.x}:${pos.y}" },
+        )
         appendLine("elapsedMillis=$elapsedMillis")
         appendLine("hintsUsed=$hintsUsed")
         append("status=${status.name}")
@@ -82,6 +99,7 @@ data class SessionSnapshot(
             seed = progress.config.seed,
             trayOrder = progress.trayOrder,
             placedPieceIds = progress.placedPieceIds,
+            freePositions = progress.freePositions,
             elapsedMillis = progress.elapsedMillis,
             hintsUsed = progress.hintsUsed,
             status = progress.status,
@@ -126,6 +144,16 @@ data class SessionSnapshot(
                 if (placed.size != placed.toSet().size) {
                     throw IllegalArgumentException("placed set contains duplicates")
                 }
+                // Optional: snapshots saved before free placement have no free line.
+                val free = values["free"]?.let { parseFree(it) }
+                    ?: if (values.containsKey("free")) {
+                        throw IllegalArgumentException("invalid free positions")
+                    } else {
+                        emptyMap()
+                    }
+                if (free.keys.any { it in placed }) {
+                    throw IllegalArgumentException("a locked piece cannot also be free")
+                }
 
                 SnapshotDecodeResult.Success(
                     SessionSnapshot(
@@ -137,6 +165,7 @@ data class SessionSnapshot(
                         seed = seed,
                         trayOrder = trayOrder,
                         placedPieceIds = placed.toSet(),
+                        freePositions = free,
                         elapsedMillis = elapsed,
                         hintsUsed = hints,
                         status = status,
@@ -145,6 +174,21 @@ data class SessionSnapshot(
             } catch (error: IllegalArgumentException) {
                 SnapshotDecodeResult.Failure(error.message ?: "invalid snapshot")
             }
+        }
+
+        private fun parseFree(value: String): Map<Int, Vec2>? {
+            if (value.isEmpty()) return emptyMap()
+            val result = LinkedHashMap<Int, Vec2>()
+            for (entry in value.split(';')) {
+                val parts = entry.split(':')
+                if (parts.size != 3) return null
+                val id = parts[0].toIntOrNull() ?: return null
+                val x = parts[1].toDoubleOrNull() ?: return null
+                val y = parts[2].toDoubleOrNull() ?: return null
+                if (!x.isFinite() || !y.isFinite()) return null
+                if (result.put(id, Vec2(x, y)) != null) return null
+            }
+            return result
         }
 
         private fun parseIds(value: String): List<Int>? {

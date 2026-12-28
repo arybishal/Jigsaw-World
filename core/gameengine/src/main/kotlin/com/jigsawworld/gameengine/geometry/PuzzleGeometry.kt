@@ -14,11 +14,30 @@ data class EdgeKey(
     val orientation: EdgeOrientation,
 )
 
+/**
+ * The seeded shape parameters of one internal edge (cell units). Every edge
+ * draws its own values, so no two edges — and therefore no two pieces — in a
+ * puzzle share the identical shape.
+ */
+data class EdgeProfile(
+    /** Tab centre along the edge, 0..1 (position varies per edge). */
+    val center: Double,
+    /** How far the tab protrudes / blank cuts in (tab size/depth). */
+    val depth: Double,
+    /** Half the tab head width along the edge (head width varies). */
+    val headHalfWidth: Double,
+    /** Half the neck width where the tab joins the piece (neck varies). */
+    val neckHalfWidth: Double,
+    /** Neck length before the head starts. */
+    val neckLength: Double,
+)
+
 /** One shared edge, generated once and used by both neighbours. */
 data class EdgeShape(
     val key: EdgeKey,
     val type: EdgeType,
     val commands: List<PathCommand>,
+    val profile: EdgeProfile? = null,
 )
 
 enum class PieceSide { TOP, RIGHT, BOTTOM, LEFT }

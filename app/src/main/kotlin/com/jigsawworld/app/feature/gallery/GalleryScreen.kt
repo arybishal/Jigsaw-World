@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -48,6 +49,7 @@ import com.jigsawworld.app.JigsawApplication
 import com.jigsawworld.app.R
 import com.jigsawworld.app.data.progress.CompletionRecord
 import com.jigsawworld.app.data.progress.CompletionSource
+import com.jigsawworld.app.feature.daily.DailyArtworkGenerator
 import com.jigsawworld.app.feature.gameplay.formatElapsed
 import com.jigsawworld.app.ui.components.rememberAssetImage
 import com.jigsawworld.app.ui.components.rememberFileImage
@@ -65,6 +67,7 @@ fun GalleryScreen(modifier: Modifier = Modifier) {
         factory = viewModelFactory { initializer { GalleryViewModel(application) } },
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val soundManager = application.container.soundManager
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
@@ -104,7 +107,10 @@ fun GalleryScreen(modifier: Modifier = Modifier) {
                 items(GalleryFilter.entries) { filter ->
                     FilterChip(
                         selected = state.filter == filter,
-                        onClick = { viewModel.onFilterSelected(filter) },
+                        onClick = {
+                            soundManager.playButton()
+                            viewModel.onFilterSelected(filter)
+                        },
                         label = { Text(text = filterLabel(filter)) },
                     )
                 }
@@ -159,7 +165,13 @@ fun GalleryScreen(modifier: Modifier = Modifier) {
         }
 
         items(state.items, key = { it.completionId }) { record ->
-            GalleryCard(record = record, onClick = { viewModel.onOpen(record) })
+            GalleryCard(
+                record = record,
+                onClick = {
+                    soundManager.playButton()
+                    viewModel.onOpen(record)
+                },
+            )
         }
     }
 
@@ -168,7 +180,10 @@ fun GalleryScreen(modifier: Modifier = Modifier) {
         GalleryDetail(
             record = selected,
             photoDirectory = application.container.photoDirectory,
-            onClose = viewModel::onCloseDetail,
+            onClose = {
+                soundManager.playButton()
+                viewModel.onCloseDetail()
+            },
         )
     }
 }
@@ -199,10 +214,14 @@ private fun GalleryImage(
     modifier: Modifier = Modifier,
     targetWidth: Int = 480,
 ) {
-    val image = if (record.assetImage) {
-        rememberAssetImage(path = record.imageRef, targetWidth = targetWidth)
-    } else {
-        rememberFileImage(file = File(photoDirectory, record.imageRef), targetWidth = targetWidth)
+    val image = when {
+        // Monthly daily artwork is generated from its date, not a file.
+        record.imageRef.startsWith("daily:") -> rememberDailyGalleryImage(
+            isoDate = record.imageRef.removePrefix("daily:"),
+            targetWidth = targetWidth,
+        )
+        record.assetImage -> rememberAssetImage(path = record.imageRef, targetWidth = targetWidth)
+        else -> rememberFileImage(file = File(photoDirectory, record.imageRef), targetWidth = targetWidth)
     }
     Box(modifier = modifier.background(JigsawColors.Divider)) {
         if (image != null) {
@@ -344,4 +363,25 @@ private fun GalleryDetail(
             }
         }
     }
+}
+
+@Composable
+private fun rememberDailyGalleryImage(
+    isoDate: String,
+    targetWidth: Int,
+): androidx.compose.ui.graphics.ImageBitmap? {
+    val image by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+        initialValue = null,
+        isoDate,
+        targetWidth,
+    ) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            DailyArtworkGenerator.bitmapForIso(
+                isoDate,
+                targetWidth,
+                targetWidth * 3 / 4,
+            )?.asImageBitmap()
+        }
+    }
+    return image
 }

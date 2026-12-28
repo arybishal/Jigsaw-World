@@ -18,9 +18,9 @@ class SnapToleranceTest {
         seed = 7L,
     )
 
-    private fun rejected(outcome: PlacementOutcome): DropRejection {
-        assertTrue("expected Rejected, got $outcome", outcome is PlacementOutcome.Rejected)
-        return (outcome as PlacementOutcome.Rejected).reason
+    private fun freePlaced(outcome: PlacementOutcome): PuzzleProgress {
+        assertTrue("expected FreePlaced, got $outcome", outcome is PlacementOutcome.FreePlaced)
+        return (outcome as PlacementOutcome.FreePlaced).progress
     }
 
     @Test
@@ -56,14 +56,13 @@ class SnapToleranceTest {
     }
 
     @Test
-    fun `a wider tolerance accepts a drop that the base box rejects`() {
+    fun `a wider tolerance locks a drop that the base box free-places`() {
         val start = PuzzleProgress.start(config())
         val piece = 4 // row 1, column 1
         val offset = Vec2(1.0 + 0.44, 1.0)
-        assertEquals(
-            DropRejection.TOO_FAR_FROM_TARGET,
-            rejected(start.tryPlace(piece, offset)),
-        )
+        val free = freePlaced(start.tryPlace(piece, offset))
+        assertTrue(piece !in free.placedPieceIds)
+        assertEquals(offset, free.freePositions[piece])
         val wider = start.tryPlace(piece, offset, toleranceCells = 0.45)
         assertTrue("expected Accepted, got $wider", wider is PlacementOutcome.Accepted)
     }
@@ -72,18 +71,15 @@ class SnapToleranceTest {
     fun `a tolerance above the cap is clamped`() {
         val start = PuzzleProgress.start(config())
         val piece = 4
-        assertEquals(
-            DropRejection.TOO_FAR_FROM_TARGET,
-            rejected(start.tryPlace(piece, Vec2(1.0 + 0.46, 1.0), toleranceCells = 0.9)),
-        )
+        val free = freePlaced(start.tryPlace(piece, Vec2(1.0 + 0.46, 1.0), toleranceCells = 0.9))
+        assertTrue(piece !in free.placedPieceIds)
     }
 
     @Test
-    fun `a wide tolerance still cannot place on another cell`() {
+    fun `a wide tolerance still cannot lock on another cell`() {
         val start = PuzzleProgress.start(config())
-        assertEquals(
-            DropRejection.TOO_FAR_FROM_TARGET,
-            rejected(start.tryPlace(pieceId = 0, Vec2(1.0, 1.0), toleranceCells = 0.45)),
-        )
+        val free = freePlaced(start.tryPlace(pieceId = 0, Vec2(1.0, 1.0), toleranceCells = 0.45))
+        assertTrue(free.placedPieceIds.isEmpty())
+        assertEquals(Vec2(1.0, 1.0), free.freePositions[0])
     }
 }

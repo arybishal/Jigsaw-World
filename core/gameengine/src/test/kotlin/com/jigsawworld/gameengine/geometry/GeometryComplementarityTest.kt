@@ -95,12 +95,12 @@ class GeometryComplementarityTest {
     fun `tabs stay near their target cell`() {
         val geometry = JigsawGeometryFactory.create(config(rows = 3, columns = 3, seed = 3L))
         for (piece in geometry.pieces) {
-            // Tabs may stick out by up to 1.3 x tab size (0.22), so 0.30 is the guard.
+            // Tabs may stick out by up to ~1.32 x tab size (0.26), so 0.36 is the guard.
             val expanded = Rect(
-                piece.piece.bounds.left - 0.30,
-                piece.piece.bounds.top - 0.30,
-                piece.piece.bounds.right + 0.30,
-                piece.piece.bounds.bottom + 0.30,
+                piece.piece.bounds.left - 0.36,
+                piece.piece.bounds.top - 0.36,
+                piece.piece.bounds.right + 0.36,
+                piece.piece.bounds.bottom + 0.36,
             )
             for (point in piece.outline.samplePoints(stepsPerCurve = 6)) {
                 assertTrue(
@@ -130,6 +130,72 @@ class GeometryComplementarityTest {
         assertTrue(
             first.pieces[0].outline.samplePoints() != second.pieces[0].outline.samplePoints(),
         )
+    }
+
+    @Test
+    fun `no two pieces in a puzzle share the identical shape`() {
+        for (seed in listOf(1L, 42L, 20261228L, -987654321L)) {
+            val geometry = JigsawGeometryFactory.create(config(rows = 12, columns = 12, seed = seed))
+            assertEquals(144, geometry.pieces.size)
+            // Shape signature: outline sampled relative to the piece's own
+            // cell origin, so position cannot hide an identical shape.
+            val signatures = geometry.pieces.map { piece ->
+                piece.outline.samplePoints(stepsPerCurve = 4).joinToString(";") { point ->
+                    val x = point.x - piece.piece.column
+                    val y = point.y - piece.piece.row
+                    "${(x * 1e6).toLong()},${(y * 1e6).toLong()}"
+                }
+            }
+            assertEquals(
+                "seed=$seed has duplicate piece shapes",
+                signatures.size,
+                signatures.toSet().size,
+            )
+            // Every edge profile is likewise unique.
+            val profiles = geometry.edges.values.map { it.profile }
+            assertTrue(profiles.all { it != null })
+            assertEquals(profiles.size, profiles.toSet().size)
+        }
+    }
+
+    @Test
+    fun `edge profile parameters vary across edges`() {
+        val geometry = JigsawGeometryFactory.create(config(rows = 10, columns = 12, seed = 7L))
+        val profiles = geometry.edges.values.mapNotNull { it.profile }
+        assertTrue(profiles.size > 100)
+        fun spread(values: List<Double>): Double = values.max() - values.min()
+        assertTrue("centers vary", spread(profiles.map { it.center }) > 0.15)
+        assertTrue("depths vary", spread(profiles.map { it.depth }) > 0.05)
+        assertTrue("head widths vary", spread(profiles.map { it.headHalfWidth }) > 0.03)
+        assertTrue("neck widths vary", spread(profiles.map { it.neckHalfWidth }) > 0.02)
+        assertTrue("neck lengths vary", spread(profiles.map { it.neckLength }) > 0.02)
+        for (profile in profiles) {
+            assertTrue(profile.center in 0.30..0.70)
+            assertTrue(profile.depth in 0.24..0.36)
+            assertTrue(profile.headHalfWidth > profile.neckHalfWidth)
+            // Head never crosses the edge ends.
+            assertTrue(profile.center - profile.headHalfWidth > 0.05)
+            assertTrue(profile.center + profile.headHalfWidth < 0.95)
+        }
+    }
+
+    @Test
+    fun `outer border edges stay flat`() {
+        val geometry = JigsawGeometryFactory.create(config(rows = 5, columns = 6, seed = 13L))
+        for (piece in geometry.pieces) {
+            val row = piece.piece.row
+            val column = piece.piece.column
+            if (row == 0) assertFlat(piece.sides.getValue(PieceSide.TOP))
+            if (row == 4) assertFlat(piece.sides.getValue(PieceSide.BOTTOM))
+            if (column == 0) assertFlat(piece.sides.getValue(PieceSide.LEFT))
+            if (column == 5) assertFlat(piece.sides.getValue(PieceSide.RIGHT))
+        }
+    }
+
+    private fun assertFlat(path: List<PathCommand>) {
+        assertEquals(2, path.size)
+        assertTrue(path[0] is PathCommand.MoveTo)
+        assertTrue(path[1] is PathCommand.LineTo)
     }
 
     private fun assertComplementary(forwardPath: List<PathCommand>, reversedPath: List<PathCommand>, label: String) {

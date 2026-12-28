@@ -35,6 +35,33 @@ class SessionSnapshotTest {
     }
 
     @Test
+    fun `free positions round trip in draw order`() {
+        var progress = sampleProgress().withStatus(SessionStatus.ACTIVE) // pieces 0 and 5 locked, 3x4 grid
+        progress = (progress.tryPlace(1, Vec2(2.25, 0.5)) as PlacementOutcome.FreePlaced).progress
+        progress = (progress.tryPlace(2, Vec2(0.0, 2.0)) as PlacementOutcome.FreePlaced).progress
+        progress = (progress.tryPlace(1, Vec2(3.0, 1.75)) as PlacementOutcome.FreePlaced).progress
+        val original = SessionSnapshot.from(progress)
+        val decoded = SessionSnapshot.decode(original.encode())
+        assertTrue("decode failed: $decoded", decoded is SnapshotDecodeResult.Success)
+        val snapshot = (decoded as SnapshotDecodeResult.Success).snapshot
+        assertEquals(original, snapshot)
+        assertEquals(listOf(2, 1), snapshot.freePositions.keys.toList())
+        assertEquals(Vec2(3.0, 1.75), snapshot.freePositions[1])
+        assertEquals(progress, snapshot.toProgress())
+    }
+
+    @Test
+    fun `snapshot saved before free placement still restores`() {
+        val encoded = SessionSnapshot.from(sampleProgress()).encode()
+        val oldFormat = encoded.lines().filterNot { it.startsWith("free=") }.joinToString("\n")
+        val decoded = SessionSnapshot.decode(oldFormat)
+        assertTrue("decode failed: $decoded", decoded is SnapshotDecodeResult.Success)
+        val snapshot = (decoded as SnapshotDecodeResult.Success).snapshot
+        assertTrue(snapshot.freePositions.isEmpty())
+        assertEquals(setOf(0, 5), snapshot.placedPieceIds)
+    }
+
+    @Test
     fun `encoded snapshot is single-document text with no carriage returns`() {
         val encoded = SessionSnapshot.from(sampleProgress()).encode()
         assertTrue(!encoded.contains('\r'))

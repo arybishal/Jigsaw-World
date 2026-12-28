@@ -129,7 +129,7 @@ private fun AchievementRow(achievement: AchievementState) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_3d_trophy),
+                painter = painterResource(R.drawable.ic_cutout_trophy),
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)

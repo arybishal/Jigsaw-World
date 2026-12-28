@@ -25,6 +25,10 @@ data class CollectionCard(
     val total: Int,
     val unlocked: Boolean,
     val neededToUnlock: Int,
+    val stars: Int = 0,
+    val maxStars: Int = 30,
+    val previousShortTitle: String = "",
+    val index: Int = 0,
 )
 
 data class CollectionsUiState(
@@ -54,7 +58,7 @@ class CollectionsViewModel(application: Application) : AndroidViewModel(applicat
                     it.copy(
                         loading = false,
                         error = null,
-                        collections = loaded.collections.map { collection -> card(loaded, collection) },
+                        collections = loaded.collections.mapIndexed { index, collection -> card(loaded, collection, index) },
                         completedLevels = loaded.levels.count { level -> level.id in progress },
                         totalLevels = loaded.levels.size,
                     )
@@ -65,12 +69,11 @@ class CollectionsViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    private fun card(catalog: Catalog, collection: PuzzleCollection): CollectionCard {
+    private fun card(catalog: Catalog, collection: PuzzleCollection, index: Int): CollectionCard {
         val completedIds = progress.keys
         val unlocked = LevelUnlockRules.isCollectionUnlocked(catalog, collection, completedIds)
+        val previous = catalog.collections.getOrNull(index - 1)
         val needed = if (unlocked) 0 else {
-            val index = catalog.collections.indexOfFirst { it.id == collection.id }
-            val previous = catalog.collections.getOrNull(index - 1)
             val done = previous?.levels?.count { it.id in completedIds } ?: 0
             (LevelUnlockRules.LEVELS_TO_OPEN_NEXT_COLLECTION - done).coerceAtLeast(0)
         }
@@ -83,6 +86,10 @@ class CollectionsViewModel(application: Application) : AndroidViewModel(applicat
             total = collection.levels.size,
             unlocked = unlocked,
             neededToUnlock = needed,
+            stars = collection.levels.sumOf { level -> progress[level.id]?.stars ?: 0 },
+            maxStars = collection.levels.size * 3,
+            previousShortTitle = previous?.title?.substringBefore(" &") ?: "",
+            index = index,
         )
     }
 }

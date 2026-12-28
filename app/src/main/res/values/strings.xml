@@ -6,7 +6,7 @@
     <string name="nav_collections">Collections</string>
     <string name="nav_my_photos">My Photos</string>
     <string name="nav_gallery">Gallery</string>
-    <string name="nav_achievements">Achievements</string>
+    <string name="nav_achievements">Awards</string>
 
     <string name="common_loading">Loading…</string>
     <string name="common_back">Back</string>
@@ -40,10 +40,35 @@
     <string name="gameplay_progress">%1$d of %2$d pieces placed</string>
     <string name="gameplay_hint">Hint</string>
     <string name="gameplay_hint_used">Hint (%1$d)</string>
-    <string name="gameplay_preview">Preview</string>
+    <string name="gameplay_hint_cost">50</string>
+    <string name="hint_confirm_title">Use a hint for 50 coins?</string>
+    <string name="hint_confirm_body">Your balance: %1$d coins. A hint highlights where one piece belongs.</string>
+    <string name="hint_use">Use hint</string>
+    <string name="hint_cancel">Cancel</string>
+    <string name="hint_not_enough_title">Not enough coins</string>
+    <string name="hint_not_enough_body">Hints cost 50 coins and your balance is %1$d. Complete puzzles to earn coins - bigger puzzles pay more, up to 500 for a BOSS level!</string>
+    <string name="hint_ok">OK</string>
+    <string name="gameplay_magnet">Magnet</string>
+    <string name="gameplay_magnet_cost">200</string>
+    <string name="magnet_confirm_title">Use Magnet for 200 coins?</string>
+    <string name="magnet_confirm_body">Your balance: %1$d coins. %2$d pieces will fly to their places.</string>
+    <string name="magnet_use">Use Magnet</string>
+    <string name="magnet_not_enough_body">Magnet costs 200 coins and your balance is %1$d. Earn coins by completing puzzles: 15 Easy, 20 Medium, 40 Hard, 100 Ultra Hard, 500 BOSS, and +1000 for completing all daily challenges in a month!</string>
+    <string name="monthly_reward_title">Monthly Challenge Complete!</string>
+    <string name="monthly_reward_body">You completed every daily challenge this month!</string>
+    <string name="monthly_reward_coins">+1000 coins!</string>
+    <string name="monthly_reward_ok">Amazing!</string>
+    <string name="coins_earned">+%1$d coins!</string>
+    <string name="coins_balance">Balance: %1$d coins</string>
+    <string name="gameplay_preview_show">Show preview</string>
     <string name="gameplay_preview_hide">Hide preview</string>
-    <string name="gameplay_wrong_drop">That piece does not fit there. It went back to the tray.</string>
-    <string name="gameplay_piece_description">Piece at row %1$d, column %2$d. Double tap to select, then tap its place on the board.</string>
+    <string name="gameplay_tray_title">Pieces</string>
+    <string name="gameplay_tray_left">%1$d left</string>
+    <string name="gameplay_tray_hint">Swipe to scroll · drag up to place</string>
+    <string name="gameplay_tray_empty">All pieces are on the board</string>
+    <string name="gameplay_tray_release">Release to put it back</string>
+    <string name="level_pieces_difficulty">%1$d pieces · +%2$d coins</string>
+    <string name="gameplay_piece_description">Piece at row %1$d, column %2$d. Double tap to select, then tap a place on the board. It locks only on its perfect match.</string>
     <string name="gameplay_paused">Paused</string>
     <string name="gameplay_resume">Resume</string>
     <string name="gameplay_restart">Restart puzzle</string>
@@ -77,7 +102,7 @@
     <string name="photos_creating">Saving your photo…</string>
     <string name="photos_limit_note">This device offers up to %1$d pieces for custom photos.</string>
 
-    <string name="daily_title">Daily Challenge</string>
+    <string name="daily_title">Daily Puzzle</string>
     <string name="daily_home_summary">%1$s - %2$d pieces</string>
     <string name="daily_done_badge">Done</string>
     <string name="daily_completed_time">Completed - %1$s</string>
@@ -92,6 +117,15 @@
     <string name="daily_play_again">Play again</string>
     <string name="daily_week_title">This week</string>
     <string name="daily_today">Today</string>
+    <string name="daily_month_progress">%1$s %2$d/%3$d</string>
+    <string name="daily_streak_label">🔥 %1$d day streak</string>
+    <string name="daily_longest_streak">Longest: %1$d</string>
+    <string name="daily_locked">Locked</string>
+    <string name="daily_missed">Missed</string>
+    <string name="daily_completed">Completed ✓</string>
+    <string name="daily_play_today">▶ Play today\'s puzzle</string>
+    <string name="daily_only_today">Only today\'s puzzle unlocks. Complete every day this month to win +1000 coins!</string>
+    <string name="daily_hard_label">%1$d pieces • %2$s • +%3$d coins</string>
 
     <string name="gallery_title">Gallery</string>
     <string name="gallery_count">%1$d completed puzzles</string>
@@ -129,4 +163,29 @@
     <string name="achievement_piece_master_description">Finish a puzzle with 144 pieces or more.</string>
     <string name="achievement_stars_title">Star Collector</string>
     <string name="achievement_stars_description">Earn 50 stars in total.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_sound_title">Sound</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_music_note">Background music in menus and puzzles</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_sfx_note">Buttons, pieces, coins and celebrations</string>
+    <string name="settings_version">Jigsaw World v%1$s</string>
+    <string name="settings_version_note">Candy Arcade update. Puzzles still work fully offline.</string>
+    <string name="settings_whats_new_title">What\'s new</string>
+    <string name="settings_whats_new_body">v1.1.8\n• Preview is now an eye button: tap to see the picture, tap again to hide\n• New pickup sound and new gameplay music\n• Music keeps playing under every sound effect\n\nv1.1.7\n• Your sounds placed + new generated sounds: Boss + Daily music, Magnet, streak, collection and month celebrations\n• Soft nature/ocean/city/mountain/garden/animal ambience in collections\n• Ghost picture on the board turned off\n\nv1.1.6\n• Piece tray back to two neat rows, board much bigger and square\n• New home + gameplay music and button sound\n\nv1.1.5\n• NEW level tiers: Easy 64 pieces (+15 coins), Medium 100 (+20), Hard 144 (+40), Ultra Hard 225 (+100), BOSS 400 (+500)!\n• Pinch to zoom and pan on big puzzles, double-tap to zoom\n• Bigger board, ghost picture guide on the board, coin balance in game\n• Bigger Magnet button, tray fully visible\n\nv1.1.4\n• Music and sound effects are here! Menu + puzzle music, button, pickup, snap, win, coin and star sounds\n• Turn Music or Sound effects on/off in Settings\n• NEW Monthly Daily Puzzle: a fresh calendar every month, one hard puzzle per date (99-144 pieces)\n• Only today\'s daily puzzle unlocks - keep your streak alive!\n• Complete every daily challenge in a month to win +1000 coins\n• NEW Magnet power-up: 3 pieces fly to their places for 200 coins\n• Every puzzle piece now has its own unique shape\n• Bigger puzzle board that uses the full screen width\n\nv1.1.3\n• Real jigsaw piece shapes with bigger tabs, exact board size\n• Smooth dragging everywhere: tray to board, board to tray dock\n• Drag a board piece down to the tray and it settles back in\n• Earn 10 coins for every puzzle you complete!\n• Hints cost 50 coins\n• Levels get harder as you go: 12 up to 144 pieces\n• Fresh cover art for every collection, new dock icons\n\nv1.1.2\n• Board pieces now look solid and clear, with a proper outline and shadow\n• Pieces dropped near the edge stay fully inside the board\n\nv1.1.1\n• Drag pieces anywhere on the board — they stay where you drop them\n• A piece locks and counts only on its perfect match\n• Drag a board piece again to move it, or drag it back to the tray\n• New managed piece tray: two neat rows, smooth swipe scrolling\n\nv1.1.0 — Candy Arcade\n• New purple-pink game lobby with a huge PLAY! button\n• Pick a World! collection cards with stars and clear locks\n• Floating candy dock with a yellow selected tab\n• Settings with Creator credits and What\'s new\n• In-app updates: popup card, download and install new versions\n\nv1.0.0 — First release\n• 100 classic levels in 10 collections\n• Daily Challenge with streak\n• Custom photo puzzles, Gallery and Achievements</string>
+    <string name="settings_creator_title">Creator</string>
+    <string name="settings_creator_body">Made with ❤️ by Bishal Aryal. If you enjoy Jigsaw World, a coffee or a GitHub star helps me grow this project.</string>
+
+    <string name="update_check_button">⬇  Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">You are on the latest version (v%1$s). 🎉</string>
+    <string name="update_no_release">You are on v%1$s. No update has been published yet.</string>
+    <string name="update_available_title">🎉 Update available!</string>
+    <string name="update_available_version">New version v%1$s is ready. You have v%2$s.</string>
+    <string name="update_later">Later</string>
+    <string name="update_now">Update now</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_download_failed">Download failed. Check your internet and try again.</string>
+    <string name="update_allow_install">Please allow Jigsaw World to install updates, then tap Update now again.</string>
 </resources>

@@ -65,6 +65,7 @@ fun CollectionDetailScreen(
         factory = viewModelFactory { initializer { CollectionDetailViewModel(application, collectionId) } },
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val soundManager = application.container.soundManager
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
@@ -83,7 +84,10 @@ fun CollectionDetailScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(JigsawSpacing.Xs),
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(onClick = {
+                soundManager.playButton()
+                onBack()
+            }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.common_back),
@@ -137,7 +141,18 @@ fun CollectionDetailScreen(
             ),
         ) {
             items(state.tiles, key = { it.id }) { tile ->
-                LevelTileCard(tile = tile, onClick = { onOpenLevel(tile.id) })
+                LevelTileCard(
+                    tile = tile,
+                    onClick = {
+                        if (tile.state == LevelTileState.LOCKED) {
+                            // Locked level: wrong sound only, no navigation.
+                            soundManager.playWrong()
+                        } else {
+                            soundManager.playButton()
+                            onOpenLevel(tile.id)
+                        }
+                    },
+                )
             }
         }
     }
@@ -164,7 +179,9 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
 
     Card(
         onClick = onClick,
-        enabled = unlocked,
+        // Always clickable so a locked tile can play the wrong sound;
+        // the click handler decides whether navigation happens.
+        enabled = true,
         modifier = Modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {
@@ -199,7 +216,7 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_3d_lock),
+                            painter = painterResource(R.drawable.ic_cutout_lock),
                             contentDescription = null,
                             modifier = Modifier.size(36.dp),
                             tint = Color.Unspecified,
@@ -214,7 +231,7 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
                             .size(28.dp),
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_3d_play),
+                            painter = painterResource(R.drawable.ic_cutout_play),
                             contentDescription = null,
                             modifier = Modifier.fillMaxSize(),
                             tint = Color.Unspecified,
@@ -235,17 +252,41 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
                         style = MaterialTheme.typography.labelLarge,
                         color = if (unlocked) JigsawColors.TextPrimary else JigsawColors.TextSecondary,
                     )
-                    Text(
-                        text = stringResource(R.string.level_pieces, tile.pieceCount),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = JigsawColors.TextSecondary,
-                    )
+                    val tier = com.jigsawworld.app.domain.Difficulty.tier(tile.pieceCount)
+                    val boss = tier.label == "BOSS"
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(tierColor(tier.label))
+                                .padding(horizontal = 7.dp, vertical = 2.dp),
+                        ) {
+                            Text(
+                                text = tier.label,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Black,
+                                color = if (boss) JigsawColors.CandyYellow else Color.White,
+                            )
+                        }
+                        Text(
+                            text = stringResource(
+                                R.string.level_pieces_difficulty,
+                                tile.pieceCount,
+                                tier.rewardCoins,
+                            ),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = JigsawColors.TextSecondary,
+                        )
+                    }
                 }
                 if (tile.state == LevelTileState.COMPLETED) {
                     Row {
                         repeat(3) { index ->
                             Icon(
-                                painter = painterResource(R.drawable.ic_3d_star),
+                                painter = painterResource(R.drawable.ic_cutout_star),
                                 contentDescription = if (index < tile.stars) {
                                     stringResource(R.string.level_star_earned)
                                 } else {
@@ -260,7 +301,7 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
                     }
                 } else if (tile.state == LevelTileState.IN_PROGRESS || tile.state == LevelTileState.AVAILABLE) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_3d_play),
+                        painter = painterResource(R.drawable.ic_cutout_play),
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                         tint = Color.Unspecified,
@@ -269,4 +310,14 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
             }
         }
     }
+}
+
+/** Tier pill colours: Boss levels get the black-and-gold treatment. */
+private fun tierColor(label: String): Color = when (label) {
+    "Easy" -> JigsawColors.CandyGreenDark
+    "Medium" -> JigsawColors.CandyBlue
+    "Hard" -> JigsawColors.CandyOrange
+    "Ultra Hard" -> JigsawColors.CandyPink
+    "BOSS" -> Color(0xFF1A1A1A)
+    else -> JigsawColors.CandyTeal
 }

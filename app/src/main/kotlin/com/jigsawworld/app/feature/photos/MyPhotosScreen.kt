@@ -75,6 +75,7 @@ fun MyPhotosScreen(
         factory = viewModelFactory { initializer { MyPhotosViewModel(application) } },
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val soundManager = application.container.soundManager
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
@@ -117,6 +118,7 @@ fun MyPhotosScreen(
         item {
             Button(
                 onClick = {
+                    soundManager.playButton()
                     picker.launch(
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                     )
@@ -176,8 +178,14 @@ fun MyPhotosScreen(
             CustomPuzzleCard(
                 puzzle = puzzle,
                 thumbnail = File(application.container.photoDirectory, puzzle.thumbnailFileName),
-                onPlay = { onOpenPuzzle(puzzle.id) },
-                onDelete = { viewModel.onRequestDelete(puzzle) },
+                onPlay = {
+                    soundManager.playButton()
+                    onOpenPuzzle(puzzle.id)
+                },
+                onDelete = {
+                    soundManager.playButton()
+                    viewModel.onRequestDelete(puzzle)
+                },
             )
         }
     }
@@ -191,9 +199,18 @@ fun MyPhotosScreen(
             selectedCount = state.selectedPieceCount,
             importing = state.importing,
             error = state.createError,
-            onSelectCount = viewModel::onPieceCountSelected,
-            onCreate = viewModel::onCreatePuzzle,
-            onDismiss = viewModel::onDismissCreate,
+            onSelectCount = { count ->
+                soundManager.playButton()
+                viewModel.onPieceCountSelected(count)
+            },
+            onCreate = {
+                soundManager.playButton()
+                viewModel.onCreatePuzzle()
+            },
+            onDismiss = {
+                soundManager.playButton()
+                viewModel.onDismissCreate()
+            },
         )
     }
 
@@ -204,12 +221,18 @@ fun MyPhotosScreen(
             title = { Text(text = stringResource(R.string.photos_delete_title)) },
             text = { Text(text = stringResource(R.string.photos_delete_message)) },
             confirmButton = {
-                TextButton(onClick = viewModel::onConfirmDelete) {
+                TextButton(onClick = {
+                    soundManager.playButton()
+                    viewModel.onConfirmDelete()
+                }) {
                     Text(text = stringResource(R.string.common_delete), color = JigsawColors.Error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = viewModel::onCancelDelete) {
+                TextButton(onClick = {
+                    soundManager.playButton()
+                    viewModel.onCancelDelete()
+                }) {
                     Text(text = stringResource(R.string.common_cancel))
                 }
             },
@@ -333,7 +356,7 @@ private fun CreatePuzzleDialog(
                         FilterChip(
                             selected = count == selectedCount,
                             onClick = { onSelectCount(count) },
-                            label = { Text(text = count.toString()) },
+                            label = { Text(text = "$count · +${com.jigsawworld.app.domain.Difficulty.rewardCoins(count)}") },
                             enabled = !importing,
                         )
                     }

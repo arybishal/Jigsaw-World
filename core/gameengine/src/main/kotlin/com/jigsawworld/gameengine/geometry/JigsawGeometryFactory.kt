@@ -15,12 +15,20 @@ import kotlin.math.sin
  */
 object JigsawGeometryFactory {
 
-    private const val TAB_OFFSET_MIN = 0.35
-    private const val TAB_OFFSET_MAX = 0.65
-    private const val TAB_SIZE_MIN = 0.16
-    private const val TAB_SIZE_MAX = 0.22
-    private const val LEAN_RANGE = 0.06
-    private const val ARC_K = 0.5522847498307936 // cubic approximation of a quarter circle
+    // Every internal edge draws each of these independently from its own
+    // seeded stream: tab position, depth (size), head width, neck width and
+    // neck length all differ edge to edge, so every piece shape is unique.
+    private const val CENTER_MIN = 0.35
+    private const val CENTER_MAX = 0.65
+    private const val LEAN_RANGE = 0.04
+    private const val DEPTH_MIN = 0.25
+    private const val DEPTH_MAX = 0.35
+    private const val HEAD_HALF_MIN = 0.105
+    private const val HEAD_HALF_MAX = 0.165
+    private const val NECK_HALF_MIN = 0.035
+    private const val NECK_HALF_MAX = 0.075
+    private const val NECK_LENGTH_MIN = 0.030
+    private const val NECK_LENGTH_MAX = 0.075
 
     fun create(config: PuzzleConfig): PuzzleGeometry {
         val rows = config.grid.rows
@@ -51,15 +59,21 @@ object JigsawGeometryFactory {
 
     private fun buildEdge(config: PuzzleConfig, key: EdgeKey): EdgeShape {
         val rng = SplitMix64(mixSeed(config.seed, key))
+        fun range(min: Double, max: Double): Double = min + rng.nextDouble() * (max - min)
         val type = if (rng.nextDouble() < 0.5) EdgeType.TAB else EdgeType.BLANK
-        val offset = TAB_OFFSET_MIN + rng.nextDouble() * (TAB_OFFSET_MAX - TAB_OFFSET_MIN)
-        val size = TAB_SIZE_MIN + rng.nextDouble() * (TAB_SIZE_MAX - TAB_SIZE_MIN)
-        val lean = (rng.nextDouble() * 2.0 - 1.0) * LEAN_RANGE
+        val profile = EdgeProfile(
+            center = range(CENTER_MIN, CENTER_MAX) +
+                (rng.nextDouble() * 2.0 - 1.0) * LEAN_RANGE,
+            depth = range(DEPTH_MIN, DEPTH_MAX),
+            headHalfWidth = range(HEAD_HALF_MIN, HEAD_HALF_MAX),
+            neckHalfWidth = range(NECK_HALF_MIN, NECK_HALF_MAX),
+            neckLength = range(NECK_LENGTH_MIN, NECK_LENGTH_MAX),
+        )
 
         val frame = frameOf(key)
         val sign = if (type == EdgeType.TAB) 1.0 else -1.0
-        val commands = buildProfile(frame, offset + lean, size, sign)
-        return EdgeShape(key = key, type = type, commands = commands)
+        val commands = buildProfile(frame, profile, sign)
+        return EdgeShape(key = key, type = type, commands = commands, profile = profile)
     }
 
     private data class Frame(val start: Vec2, val direction: Vec2, val normal: Vec2)
@@ -81,12 +95,15 @@ object JigsawGeometryFactory {
      * Builds the tab profile in local (u, v) space and maps it to cell space.
      * u runs along the edge, v points outward from the owning piece.
      */
-    private fun buildProfile(frame: Frame, neckCenter: Double, size: Double, sign: Double): List<PathCommand> {
-        val neckHalf = size * 0.32
-        val headRadius = size * 0.50
-        val neckLength = size * 0.30
-        val centerV = neckLength + headRadius
-        val topV = centerV + headRadius
+    private fun buildProfile(frame: Frame, profile: EdgeProfile, sign: Double): List<PathCommand> {
+        val neckCenter = profile.center
+        val neckHalf = profile.neckHalfWidth
+        // Elliptical head: width along the edge and height outward vary
+        // independently (headHalfWidth vs depth/neckLength).
+        val headRadiusU = profile.headHalfWidth
+        val headRadiusV = (profile.depth - profile.neckLength) / 2.0
+        val centerV = profile.neckLength + headRadiusV
+        val topV = profile.depth
 
         fun world(u: Double, v: Double): Vec2 =
             frame.start + frame.direction * u + frame.normal * (v * sign)
@@ -96,25 +113,29 @@ object JigsawGeometryFactory {
         commands += PathCommand.LineTo(world(neckCenter - neckHalf, 0.0))
         commands += PathCommand.CubicTo(
             world(neckCenter - neckHalf, centerV * 0.35),
-            world(neckCenter - headRadius * 1.12, centerV * 0.72),
-            world(neckCenter - headRadius, centerV),
+            world(neckCenter - headRadiusU * 1.12, centerV * 0.72),
+            world(neckCenter - headRadiusU, centerV),
         )
 
         // Head: half circle from the left tangent point, over the top, to the right one.
         // The arc runs clockwise in (u, v), so the tangent controls use a negative sweep.
         val arcSteps = 2
         val sweepPerStep = -PI / arcSteps
-        var previous = Vec2(neckCenter - headRadius, centerV)
+        var previous = Vec2(neckCenter - headRadiusU, centerV)
         for (step in 1..arcSteps) {
             val startAngle = PI + (step - 1) * sweepPerStep
             val endAngle = startAngle + sweepPerStep
             val third = sweepPerStep / 3.0
-            val c1U = neckCenter + headRadius * (cos(startAngle) - sin(startAngle) * third)
-            val c1V = centerV + headRadius * (sin(startAngle) + cos(startAngle) * third)
-            val c2U = neckCenter + headRadius * (cos(endAngle) + sin(endAngle) * third)
-            val c2V = centerV + headRadius * (sin(endAngle) - cos(endAngle) * third)
-            val endU = neckCenter + headRadius * cos(endAngle)
-            val endV = centerV + headRadius * sin(endAngle)
+            val c1U = neckCenter + headRadiusU * cos(startAngle) -
+                headRadiusU * sin(startAngle) * third
+            val c1V = centerV + headRadiusV * sin(startAngle) +
+                headRadiusV * cos(startAngle) * third
+            val c2U = neckCenter + headRadiusU * cos(endAngle) +
+                headRadiusU * sin(endAngle) * third
+            val c2V = centerV + headRadiusV * sin(endAngle) -
+                headRadiusV * cos(endAngle) * third
+            val endU = neckCenter + headRadiusU * cos(endAngle)
+            val endV = centerV + headRadiusV * sin(endAngle)
             commands += PathCommand.CubicTo(
                 world(c1U, c1V),
                 world(c2U, c2V),
@@ -126,7 +147,7 @@ object JigsawGeometryFactory {
         check(previous.y >= centerV - 1e-9) { "tab head went inward by mistake" }
 
         commands += PathCommand.CubicTo(
-            world(neckCenter + headRadius * 1.12, centerV * 0.72),
+            world(neckCenter + headRadiusU * 1.12, centerV * 0.72),
             world(neckCenter + neckHalf, centerV * 0.35),
             world(neckCenter + neckHalf, 0.0),
         )

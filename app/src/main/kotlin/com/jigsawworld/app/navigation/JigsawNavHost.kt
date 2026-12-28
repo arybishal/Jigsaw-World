@@ -17,6 +17,7 @@ import com.jigsawworld.app.feature.gameplay.GameplayScreen
 import com.jigsawworld.app.feature.gameplay.PuzzleTarget
 import com.jigsawworld.app.feature.home.HomeScreen
 import com.jigsawworld.app.feature.photos.MyPhotosScreen
+import com.jigsawworld.app.feature.settings.SettingsScreen
 
 object Routes {
     const val COLLECTION_ID = "collectionId"
@@ -26,7 +27,10 @@ object Routes {
     const val GAMEPLAY = "gameplay/{$LEVEL_ID}"
     const val CUSTOM_GAMEPLAY = "custom_play/{$CUSTOM_PUZZLE_ID}"
     const val DAILY = "daily"
-    const val DAILY_GAMEPLAY = "daily_play"
+    const val DAILY_GAMEPLAY = "daily_play/{$LEVEL_ID}"
+
+    fun dailyGameplay(isoDate: String): String = "daily_play/$isoDate"
+    const val SETTINGS = "settings"
 
     fun collection(collectionId: String): String = "collection/$collectionId"
 
@@ -56,17 +60,30 @@ fun JigsawNavHost(
                 onOpenDaily = {
                     navController.navigate(Routes.DAILY) { launchSingleTop = true }
                 },
+                onOpenSettings = {
+                    navController.navigate(Routes.SETTINGS) { launchSingleTop = true }
+                },
+                onOpenCollection = { collectionId ->
+                    navController.navigate(Routes.collection(collectionId))
+                },
             )
         }
         composable(Routes.DAILY) {
             DailyChallengeScreen(
                 onBack = { navController.popBackStack() },
-                onPlay = { navController.navigate(Routes.DAILY_GAMEPLAY) { launchSingleTop = true } },
+                onPlay = { isoDate ->
+                    navController.navigate(Routes.dailyGameplay(isoDate)) { launchSingleTop = true }
+                },
             )
         }
-        composable(Routes.DAILY_GAMEPLAY) {
+        composable(
+            route = Routes.DAILY_GAMEPLAY,
+            arguments = listOf(navArgument(Routes.LEVEL_ID) { type = NavType.StringType }),
+        ) { entry ->
+            val isoDate = entry.arguments?.getString(Routes.LEVEL_ID)
+                ?: DailyDates.isoDate(DailyDates.todayEpochDay())
             GameplayScreen(
-                target = PuzzleTarget.Daily(DailyDates.isoDate(DailyDates.todayEpochDay())),
+                target = PuzzleTarget.Daily(isoDate),
                 onBack = { navController.popBackStack() },
                 onOpenNextLevel = { },
                 onGoHome = {
@@ -130,6 +147,9 @@ fun JigsawNavHost(
                     navController.navigate(Routes.customGameplay(customPuzzleId))
                 },
             )
+        }
+        composable(Routes.SETTINGS) {
+            SettingsScreen(onBack = { navController.popBackStack() })
         }
         composable(TopLevelDestination.Gallery.route) { GalleryScreen() }
         composable(TopLevelDestination.Achievements.route) { AchievementsScreen() }

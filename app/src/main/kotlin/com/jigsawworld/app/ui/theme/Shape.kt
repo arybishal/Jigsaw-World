@@ -6,9 +6,9 @@ import androidx.compose.ui.unit.dp
 
 /** Shape tokens from UI_DESIGN.md section 3. */
 object JigsawRadii {
-    val Small = 10.dp
-    val Card = 18.dp
-    val Panel = 24.dp
+    val Small = 14.dp
+    val Card = 24.dp
+    val Panel = 28.dp
 }
 
 val JigsawShapes = Shapes(
