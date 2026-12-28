@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -93,78 +94,77 @@ fun HomeScreen(
                 .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Title row: clean mascot + title + music toggle + settings gear.
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            // Header: big 3D Block Gaming logo banner (sample C) with
+            // real music/settings buttons overlapping its bottom-right
+            // corner (covers only the swoosh tip, never the text).
+            Box(modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
                 Image(
-                    painter = painterResource(R.drawable.ic_launcher_foreground),
-                    contentDescription = null,
-                    modifier = Modifier.size(64.dp),
+                    painter = painterResource(R.drawable.ic_home_header),
+                    contentDescription = stringResource(R.string.app_name),
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1080f / 450f)
+                        .shadow(8.dp, RoundedCornerShape(28.dp))
+                        .clip(RoundedCornerShape(28.dp))
+                        .border(3.dp, Color.White, RoundedCornerShape(28.dp))
+                        .semantics { heading() },
                 )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Jigsaw",
-                        color = Color.White,
-                        fontSize = 30.sp,
-                        fontWeight = FontWeight.Black,
-                        lineHeight = 30.sp,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Text(
-                        text = "WORLD!",
-                        color = JigsawColors.CandyYellow,
-                        fontSize = 30.sp,
-                        fontWeight = FontWeight.Black,
-                        lineHeight = 30.sp,
-                    )
-                }
-                // Quick music toggle, same setting/store as Settings.
-                Box(
+                Row(
                     modifier = Modifier
-                        .size(48.dp)
-                        .shadow(6.dp, RoundedCornerShape(16.dp))
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(JigsawColors.CandyYellow)
-                        .clickable {
-                            soundManager.setMusicEnabled(!soundSettings.musicEnabled)
-                        }
-                        .padding(12.dp),
-                    contentAlignment = Alignment.Center,
+                        .align(Alignment.BottomEnd)
+                        .offset(y = 24.dp)
+                        .padding(end = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(
-                        painter = painterResource(
-                            if (soundSettings.musicEnabled) R.drawable.ic_music_note
-                            else R.drawable.ic_music_off,
-                        ),
-                        contentDescription = stringResource(
-                            if (soundSettings.musicEnabled) R.string.home_music_on
-                            else R.string.home_music_off,
-                        ),
-                        tint = Color.Unspecified,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .shadow(6.dp, RoundedCornerShape(16.dp))
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(JigsawColors.CandyYellow)
-                        .clickable {
-                            soundManager.playButton()
-                            onOpenSettings()
-                        }
-                        .padding(9.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Settings,
-                        contentDescription = stringResource(R.string.settings_title),
-                        tint = JigsawColors.CandyInk,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    // Quick music toggle, same setting/store as Settings.
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .shadow(6.dp, RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(JigsawColors.CandyYellow)
+                            .border(2.dp, Color.White, RoundedCornerShape(16.dp))
+                            .clickable {
+                                soundManager.setMusicEnabled(!soundSettings.musicEnabled)
+                            }
+                            .padding(12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            painter = painterResource(
+                                if (soundSettings.musicEnabled) R.drawable.ic_music_note
+                                else R.drawable.ic_music_off,
+                            ),
+                            contentDescription = stringResource(
+                                if (soundSettings.musicEnabled) R.string.home_music_on
+                                else R.string.home_music_off,
+                            ),
+                            tint = Color.Unspecified,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .shadow(6.dp, RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(JigsawColors.CandyYellow)
+                            .border(2.dp, Color.White, RoundedCornerShape(16.dp))
+                            .clickable {
+                                soundManager.playButton()
+                                onOpenSettings()
+                            }
+                            .padding(9.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = stringResource(R.string.settings_title),
+                            tint = JigsawColors.CandyInk,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
                 }
             }
 
