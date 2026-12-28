@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,11 +28,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -76,8 +80,33 @@ fun JigsawWorldApp() {
     val candyRoute = currentRoute == TopLevelDestination.Home.route ||
         currentRoute == TopLevelDestination.Collections.route ||
         currentRoute == Routes.SETTINGS
+    // Dark gradient routes get light status/navigation icons; light
+    // screens keep dark icons. Bars are transparent (edge-to-edge),
+    // so the screen background itself shows behind them.
+    val darkBackgroundRoute = candyRoute ||
+        currentRoute == Routes.DAILY ||
+        currentRoute?.startsWith("gameplay/") == true ||
+        currentRoute?.startsWith("custom_play/") == true ||
+        currentRoute?.startsWith("daily_play/") == true
+    val view = LocalView.current
+    SideEffect {
+        val window = (view.context as? android.app.Activity)?.window
+        if (window != null) {
+            val controller = WindowCompat.getInsetsController(window, view)
+            controller.isAppearanceLightStatusBars = !darkBackgroundRoute
+            controller.isAppearanceLightNavigationBars = !darkBackgroundRoute
+        }
+    }
     Scaffold(
-        containerColor = if (candyRoute) JigsawColors.CandyBlue else JigsawColors.Background,
+        // Screens handle their own insets so the candy gradient runs
+        // full-bleed behind the status bar and the floating dock
+        // instead of exposing a solid container strip.
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        containerColor = if (darkBackgroundRoute) {
+            JigsawColors.CandyPurple
+        } else {
+            JigsawColors.Background
+        },
         bottomBar = {
             if (currentRoute == null || TopLevelDestination.entries.any { it.route == currentRoute }) {
                 JigsawBottomBar(
@@ -122,7 +151,7 @@ private fun JigsawBottomBar(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 20.dp, vertical = 10.dp),
     ) {
         Row(
             modifier = Modifier
@@ -151,12 +180,12 @@ private fun JigsawBottomBar(
                         painter = painterResource(destination.iconRes),
                         contentDescription = label,
                         tint = if (selected) JigsawColors.CandyInk else Color.White,
-                        modifier = Modifier.size(25.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                     Text(
                         text = label,
                         color = if (selected) JigsawColors.CandyInk else Color.White,
-                        fontSize = 11.sp,
+                        fontSize = 10.sp,
                         fontWeight = FontWeight.ExtraBold,
                         maxLines = 1,
                     )

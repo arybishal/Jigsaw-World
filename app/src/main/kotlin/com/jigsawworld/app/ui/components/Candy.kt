@@ -1,6 +1,7 @@
 package com.jigsawworld.app.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,20 +53,8 @@ fun collectionAccent(index: Int): Color = when (index % 6) {
 
 @Composable
 fun CandyBackground(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    // Clean gradient only: no edge blobs that read as artifacts (#19).
     Box(modifier = modifier.fillMaxSize().background(CandyGradient)) {
-        // Soft floating bubbles, kept subtle so text stays readable.
-        Box(
-            Modifier.offset(x = (-40).dp, y = 90.dp).size(150.dp)
-                .clip(CircleShape).background(Color.White.copy(alpha = 0.10f)),
-        )
-        Box(
-            Modifier.align(Alignment.TopEnd).offset(x = 50.dp, y = 220.dp).size(180.dp)
-                .clip(CircleShape).background(Color.White.copy(alpha = 0.08f)),
-        )
-        Box(
-            Modifier.align(Alignment.BottomStart).offset(x = (-60).dp, y = (-140).dp).size(170.dp)
-                .clip(CircleShape).background(JigsawColors.CandyYellow.copy(alpha = 0.14f)),
-        )
         content()
     }
 }
@@ -129,19 +118,29 @@ fun ChunkyButton(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .shadow(8.dp, RoundedCornerShape(26.dp))
                 .clip(RoundedCornerShape(26.dp))
                 .background(
                     Brush.verticalGradient(
                         listOf(container.copy(alpha = 0.92f), container),
                     ),
                 )
+                .border(3.dp, Color.White, RoundedCornerShape(26.dp))
                 .clickable(onClick = onClick)
-                .padding(horizontal = 22.dp, vertical = 16.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(text = "▶", color = contentColor, fontSize = 30.sp, fontWeight = FontWeight.Black)
-            Column {
+            Box(
+                modifier = Modifier
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.28f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text = "▶", color = contentColor, fontSize = 26.sp, fontWeight = FontWeight.Black)
+            }
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
                     color = contentColor,
@@ -152,12 +151,13 @@ fun ChunkyButton(
                 if (subtitle != null) {
                     Text(
                         text = subtitle,
-                        color = contentColor.copy(alpha = 0.92f),
+                        color = contentColor.copy(alpha = 0.95f),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                     )
                 }
             }
+            Text(text = "›", color = contentColor, fontSize = 34.sp, fontWeight = FontWeight.Black)
         }
     }
 }

@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -52,15 +53,14 @@ import com.jigsawworld.app.R
 import com.jigsawworld.app.feature.gameplay.formatElapsed
 import com.jigsawworld.app.ui.components.CandyBackground
 import com.jigsawworld.app.ui.components.ChunkyButton
-import com.jigsawworld.app.ui.components.CoinPill
-import com.jigsawworld.app.ui.components.HudPill
 import com.jigsawworld.app.ui.components.collectionAccent
 import com.jigsawworld.app.ui.components.rememberAssetImage
 import com.jigsawworld.app.ui.theme.JigsawColors
 
 /**
- * Candy Arcade home lobby (direction B): mascot title, HUD pills, hero,
- * huge PLAY!, yellow Daily Challenge card, "Pick a world!" cards.
+ * Candy Arcade home lobby (direction B): title, labelled HUD stats,
+ * next-puzzle hero, huge PLAY!, yellow Daily Challenge card,
+ * "Pick a world!" cards. v1.1.10 Home polish pass (24 fixes).
  */
 @Composable
 fun HomeScreen(
@@ -77,6 +77,7 @@ fun HomeScreen(
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
     val soundManager = application.container.soundManager
+    val soundSettings by soundManager.settings.collectAsStateWithLifecycle()
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
@@ -89,19 +90,15 @@ fun HomeScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Title row: mascot + Jigsaw WORLD! + settings gear (only Settings entry)
+            // Title row: title + music toggle + settings gear (only Settings entry).
+            // No mascot here: the character lives in the game artwork, not duplicated.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_cutout_mascot),
-                    contentDescription = null,
-                    modifier = Modifier.size(62.dp),
-                )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Jigsaw",
@@ -117,6 +114,32 @@ fun HomeScreen(
                         fontSize = 34.sp,
                         fontWeight = FontWeight.Black,
                         lineHeight = 34.sp,
+                    )
+                }
+                // Quick music toggle, same setting/store as Settings.
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .shadow(6.dp, RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color.White)
+                        .clickable {
+                            soundManager.setMusicEnabled(!soundSettings.musicEnabled)
+                        }
+                        .padding(12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = painterResource(
+                            if (soundSettings.musicEnabled) R.drawable.ic_music_note
+                            else R.drawable.ic_music_off,
+                        ),
+                        contentDescription = stringResource(
+                            if (soundSettings.musicEnabled) R.string.home_music_on
+                            else R.string.home_music_off,
+                        ),
+                        tint = Color.Unspecified,
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
                 Box(
@@ -141,57 +164,86 @@ fun HomeScreen(
                 }
             }
 
-            // HUD pills: real progress only
+            // HUD stats: four equal labelled pills, all fully on screen.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                CoinPill(balance = state.coinBalance)
-                HudPill(
-                    text = "🧩 ${state.completedLevels} / ${state.totalLevels}",
-                    container = JigsawColors.CandyYellow,
-                    contentColor = JigsawColors.CandyInk,
+                HomeStat(
+                    iconRes = R.drawable.ic_coin,
+                    value = state.coinBalance.toString(),
+                    label = stringResource(R.string.home_stat_coins),
+                    modifier = Modifier.weight(1f),
                 )
-                HudPill(
-                    text = "🔥 ${state.dailyStreak}-day streak",
-                    container = Color.White,
-                    contentColor = JigsawColors.CandyPurpleDeep,
+                HomeStat(
+                    iconRes = R.drawable.ic_puzzle_piece,
+                    value = "${state.completedLevels}/${state.totalLevels}",
+                    label = stringResource(R.string.home_stat_levels),
+                    modifier = Modifier.weight(1f),
                 )
-                HudPill(
-                    text = if (state.dailyDone) "★ Daily done" else "★ ${state.totalStars} stars",
-                    container = Color(0xFF7CF2C8),
-                    contentColor = Color(0xFF065F46),
+                HomeStat(
+                    iconRes = R.drawable.ic_flame,
+                    value = state.dailyStreak.toString(),
+                    label = stringResource(R.string.home_stat_streak),
+                    modifier = Modifier.weight(1f),
+                )
+                HomeStat(
+                    iconRes = R.drawable.ic_star,
+                    value = state.totalStars.toString(),
+                    label = stringResource(R.string.home_stat_stars),
+                    modifier = Modifier.weight(1f),
                 )
             }
 
-            // Hero with NEW! badge
+            // Hero: the actual next puzzle picture, labelled, tap to play it.
+            val playId = state.playLevelId
+            val heroImage = rememberAssetImage(state.playImagePath.orEmpty(), targetWidth = 720)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(10.dp, RoundedCornerShape(28.dp))
+                    .shadow(8.dp, RoundedCornerShape(28.dp))
                     .clip(RoundedCornerShape(28.dp))
-                    .border(4.dp, Color.White, RoundedCornerShape(28.dp)),
+                    .background(JigsawColors.CandyPurpleDeep)
+                    .border(3.dp, Color.White, RoundedCornerShape(28.dp))
+                    .clickable(enabled = playId != null) {
+                        soundManager.playButton()
+                        if (playId != null) onResumeLevel(playId)
+                    },
             ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_3d_hero),
-                    contentDescription = stringResource(R.string.home_hero_description),
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(760f / 434f),
-                )
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(12.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(Color(0xFFFF2E88))
-                        .padding(horizontal = 14.dp, vertical = 5.dp),
-                ) {
-                    Text("NEW!", color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                if (heroImage != null) {
+                    Image(
+                        bitmap = heroImage,
+                        contentDescription = stringResource(R.string.home_hero_description),
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
+                    )
+                } else {
+                    Box(Modifier.fillMaxWidth().aspectRatio(4f / 3f))
+                }
+                if (playId != null) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(12.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(JigsawColors.CandyPurpleDeep.copy(alpha = 0.88f))
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (state.playIsResume) R.string.home_hero_continue
+                                else R.string.home_hero_next,
+                                state.playLabel,
+                            ),
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 14.sp,
+                        )
+                    }
                 }
             }
 
             // Huge PLAY! — resume saved puzzle or next unlocked level
-            val playId = state.playLevelId
             ChunkyButton(
                 title = if (state.playIsResume) "CONTINUE!" else "PLAY!",
                 subtitle = if (playId != null) {
@@ -223,8 +275,22 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Text(text = "🎁", fontSize = 38.sp)
-                    Column {
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.55f))
+                            .padding(10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_gift),
+                            contentDescription = null,
+                            tint = Color.Unspecified,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "DAILY CHALLENGE",
                             color = Color(0xFF7C4A03),
@@ -232,24 +298,35 @@ fun HomeScreen(
                             fontWeight = FontWeight.Black,
                         )
                         Text(
-                            text = if (state.dailyDone) {
-                                "Done in ${formatElapsed(state.dailyElapsedMillis)} ✓"
-                            } else {
-                                "${state.dailyCollection} • ${state.dailyPieces} pieces"
-                            },
+                            text = state.dailyCollection,
                             color = Color(0xFF92400E),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.ExtraBold,
                         )
                         Text(
-                            text = buildString {
-                                if (state.dailyStreak > 0) append("🔥 ${state.dailyStreak} day streak • ")
-                                append(state.dailyMonthProgress)
-                                append(
-                                    if (state.dailyDone) " • Come back tomorrow!"
-                                    else " • Only today unlocks. Tap to play!",
+                            text = if (state.dailyDone) {
+                                stringResource(
+                                    R.string.home_daily_done_in,
+                                    formatElapsed(state.dailyElapsedMillis),
                                 )
+                            } else {
+                                stringResource(R.string.home_daily_hard, state.dailyPieces)
                             },
+                            color = Color(0xFF92400E),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                        )
+                        Text(
+                            text = state.dailyMonthProgress,
+                            color = Color(0xFFB45309),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = stringResource(
+                                if (state.dailyDone) R.string.home_daily_tomorrow
+                                else R.string.home_daily_only_today,
+                            ),
                             color = Color(0xFFB45309),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
@@ -258,7 +335,7 @@ fun HomeScreen(
                 }
             }
 
-            // Pick a world!
+            // Pick a world! collections preview
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -303,8 +380,50 @@ fun HomeScreen(
                     )
                 }
             }
-            Spacer(Modifier.height(6.dp))
+            // Clearance so the last row scrolls fully above the floating dock.
+            Spacer(Modifier.height(104.dp))
         }
+    }
+}
+
+/** One labelled HUD stat: vector icon + value on top, tiny label below. */
+@Composable
+private fun HomeStat(iconRes: Int, value: String, label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .shadow(4.dp, RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color.White)
+            .padding(horizontal = 4.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(1.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(19.dp),
+            )
+            Text(
+                text = value,
+                color = JigsawColors.CandyInk,
+                fontWeight = FontWeight.Black,
+                fontSize = 15.sp,
+                maxLines = 1,
+            )
+        }
+        Text(
+            text = label,
+            color = JigsawColors.CandyPurpleDeep.copy(alpha = 0.75f),
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 10.sp,
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -318,6 +437,7 @@ private fun HomeWorldCard(collection: HomeCollection, onClick: () -> Unit) {
             .shadow(8.dp, RoundedCornerShape(24.dp))
             .clip(RoundedCornerShape(24.dp))
             .background(accent)
+            .border(3.dp, Color.White, RoundedCornerShape(24.dp))
             .clickable(onClick = onClick),
     ) {
         Box {

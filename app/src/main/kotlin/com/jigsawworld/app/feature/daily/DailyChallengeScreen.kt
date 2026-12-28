@@ -93,7 +93,7 @@ fun DailyChallengeScreen(
             modifier = Modifier.fillMaxSize().statusBarsPadding(),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 40.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Row(

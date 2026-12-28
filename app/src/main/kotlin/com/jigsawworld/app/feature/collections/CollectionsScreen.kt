@@ -77,7 +77,7 @@ fun CollectionsScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize().statusBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(18.dp),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 116.dp),
         ) {
             item {
                 Row(
@@ -107,7 +107,7 @@ fun CollectionsScreen(
                         )
                     }
                     HudPill(
-                        text = "🧩 ${state.completedLevels} / ${state.totalLevels} done",
+                        text = "${state.completedLevels} / ${state.totalLevels} done",
                         container = JigsawColors.CandyYellow,
                         contentColor = JigsawColors.CandyInk,
                     )

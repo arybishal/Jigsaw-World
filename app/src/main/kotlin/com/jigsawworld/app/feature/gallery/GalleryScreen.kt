@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -76,14 +77,14 @@ fun GalleryScreen(modifier: Modifier = Modifier) {
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 150.dp),
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().statusBarsPadding(),
         horizontalArrangement = Arrangement.spacedBy(JigsawSpacing.Md),
         verticalArrangement = Arrangement.spacedBy(JigsawSpacing.Md),
         contentPadding = PaddingValues(
             start = JigsawSpacing.Xl,
             end = JigsawSpacing.Xl,
             top = JigsawSpacing.Xxl,
-            bottom = JigsawSpacing.Xxl,
+            bottom = 116.dp,
         ),
     ) {
         item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {

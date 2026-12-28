@@ -36,6 +36,7 @@ data class HomeUiState(
     val totalLevels: Int = 100,
     val totalStars: Int = 0,
     val playLevelId: String? = null,
+    val playImagePath: String? = null,
     val playLabel: String = "",
     val playPieces: Int = 0,
     val playIsResume: Boolean = false,
@@ -98,6 +99,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                         totalLevels = catalog.levels.size,
                         totalStars = progress.values.sumOf { entry -> entry.stars },
                         playLevelId = playLevel?.id,
+                        playImagePath = playLevel?.imagePath,
                         playLabel = if (playLevel != null) {
                             "${playLevel.collectionTitle.substringBefore(" &")} • " +
                                 "Level ${playLevel.indexInCollection + 1}"
@@ -120,11 +122,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                             )
                         },
                         todayIso = todayIso,
-                        dailyCollection = "${MonthlyDaily.monthName(dailySpec.month)} ${dailySpec.day} - ${dailySpec.theme.title}",
+                        dailyCollection = "${MonthlyDaily.monthName(dailySpec.month)} ${dailySpec.day} \u2022 ${dailySpec.theme.title}",
                         dailyPieces = dailySpec.pieceCount,
-                        dailyMonthProgress = "${MonthlyDaily.monthName(dailySpec.month)} " +
-                            "${MonthlyDaily.completedInMonth(dailyDays, dailySpec.year, dailySpec.month)}/" +
-                            "${com.jigsawworld.app.domain.DailyDates.daysInMonth(dailySpec.year, dailySpec.month)}",
+                        dailyMonthProgress = "${MonthlyDaily.monthName(dailySpec.month)}: " +
+                            "${MonthlyDaily.completedInMonth(dailyDays, dailySpec.year, dailySpec.month)} of " +
+                            "${com.jigsawworld.app.domain.DailyDates.daysInMonth(dailySpec.year, dailySpec.month)} days done",
                         dailyDone = dailyResult != null,
                         dailyElapsedMillis = dailyResult?.elapsedMillis ?: 0L,
                         dailyStreak = DailyDates.streakDays(dailyDays, today),

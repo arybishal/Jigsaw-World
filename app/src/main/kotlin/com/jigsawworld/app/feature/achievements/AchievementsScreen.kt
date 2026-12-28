@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -61,8 +62,8 @@ fun AchievementsScreen(modifier: Modifier = Modifier) {
     }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = JigsawSpacing.Xl, vertical = JigsawSpacing.Xxl),
+        modifier = modifier.fillMaxSize().statusBarsPadding(),
+        contentPadding = PaddingValues(start = JigsawSpacing.Xl, end = JigsawSpacing.Xl, top = JigsawSpacing.Xxl, bottom = 116.dp),
         verticalArrangement = Arrangement.spacedBy(JigsawSpacing.Md),
     ) {
         item {
