@@ -1,0 +1,1796 @@
+{
+ "catalogVersion": 1,
+ "generatedBy": "tools/fetch_classic_images.py",
+ "collections": [
+  {
+   "id": "nature",
+   "title": "Nature & Landscapes",
+   "description": "Green fields, forests and quiet paths.",
+   "cover": "classic/nature/cover.jpg",
+   "sortOrder": 0,
+   "levels": [
+    {
+     "id": "nature-01",
+     "number": 1,
+     "title": "Dubrownik, Widok na morze z tarasu widokowego",
+     "image": "classic/nature/01.jpg",
+     "pieceCount": 12,
+     "rows": 3,
+     "columns": 4,
+     "license": {
+      "title": "2011 Dubrownik, Widok na morze z tarasu widokowego (01)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2011_Dubrownik,_Widok_na_morze_z_tarasu_widokowego_(01).jpg"
+     },
+     "checksum": "c85ee2ca34a28b99264d650bb6618d1e96da51a6cb5225940ef6c8ed6ba852f3"
+    },
+    {
+     "id": "nature-02",
+     "number": 2,
+     "title": "Nowy Aton, Widok z Góry Iwerskiej",
+     "image": "classic/nature/02.jpg",
+     "pieceCount": 12,
+     "rows": 3,
+     "columns": 4,
+     "license": {
+      "title": "2014 Nowy Aton, Widok z Góry Iwerskiej (04)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Nowy_Aton,_Widok_z_G%C3%B3ry_Iwerskiej_(04).jpg"
+     },
+     "checksum": "c98bf0ffe5442153e19061d8ad4f603332d6819f5317881bfe1751c69c079424"
+    },
+    {
+     "id": "nature-03",
+     "number": 3,
+     "title": "Nowy Aton, Widok ze szczytu Góry Iwerskiej",
+     "image": "classic/nature/03.jpg",
+     "pieceCount": 12,
+     "rows": 3,
+     "columns": 4,
+     "license": {
+      "title": "2014 Nowy Aton, Widok ze szczytu Góry Iwerskiej (05)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Nowy_Aton,_Widok_ze_szczytu_G%C3%B3ry_Iwerskiej_(05).jpg"
+     },
+     "checksum": "8db5a3c5fb3a67807ea2fdfcd052cc4a7ff229800e6307bca219fdfff2d1e758"
+    },
+    {
+     "id": "nature-04",
+     "number": 4,
+     "title": "Nowy Aton, Widok z Twierdzy Anakopia",
+     "image": "classic/nature/04.jpg",
+     "pieceCount": 12,
+     "rows": 3,
+     "columns": 4,
+     "license": {
+      "title": "2014 Nowy Aton, Widok z Twierdzy Anakopia (07)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Nowy_Aton,_Widok_z_Twierdzy_Anakopia_(07).jpg"
+     },
+     "checksum": "0ceb3527524866dd832b4e60c02fc449918356a1ea87e125d9ef1ef1a3c09c4d"
+    },
+    {
+     "id": "nature-05",
+     "number": 5,
+     "title": "Nowy Aton, Widok ze szczytu Góry Iwerskiej",
+     "image": "classic/nature/05.jpg",
+     "pieceCount": 12,
+     "rows": 3,
+     "columns": 4,
+     "license": {
+      "title": "2014 Nowy Aton, Widok ze szczytu Góry Iwerskiej (10)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Nowy_Aton,_Widok_ze_szczytu_G%C3%B3ry_Iwerskiej_(10).jpg"
+     },
+     "checksum": "88b0912dd7e3c29add680e926371877f0b1279afb987f61f6bac76f3d2749390"
+    },
+    {
+     "id": "nature-06",
+     "number": 6,
+     "title": "Gagra, Plaża",
+     "image": "classic/nature/06.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "2014 Gagra, Plaża (01)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Gagra,_Pla%C5%BCa_(01).jpg"
+     },
+     "checksum": "d77be5f578f11f4104662d9eff512300f693abc98ff5b79fc4aba2eea0ac3bb8"
+    },
+    {
+     "id": "nature-07",
+     "number": 7,
+     "title": "Gagra, Plaża",
+     "image": "classic/nature/07.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "2014 Gagra, Plaża (02)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Gagra,_Pla%C5%BCa_(02).jpg"
+     },
+     "checksum": "d0583482530a8126e6f84805b72052afc485237a2f5f51191484b5a62ec447a7"
+    },
+    {
+     "id": "nature-08",
+     "number": 8,
+     "title": "Gagra, Plaża",
+     "image": "classic/nature/08.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "2014 Gagra, Plaża (03)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Gagra,_Pla%C5%BCa_(03).jpg"
+     },
+     "checksum": "f590a76e3dfa266d9d2658adacd6174ba1743d0d1eb5042d057a4eb9669da3c8"
+    },
+    {
+     "id": "nature-09",
+     "number": 9,
+     "title": "Gagra, Plaża",
+     "image": "classic/nature/09.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "2014 Gagra, Plaża (07)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Gagra,_Pla%C5%BCa_(07).jpg"
+     },
+     "checksum": "fc262515005a9704e5a472aa9825847c657ab3966ca5bb3138737afadfc3d81a"
+    },
+    {
+     "id": "nature-10",
+     "number": 10,
+     "title": "Gagra, Plaża",
+     "image": "classic/nature/10.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "2014 Gagra, Plaża (09)",
+      "creator": "Hons084",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Gagra,_Pla%C5%BCa_(09).jpg"
+     },
+     "checksum": "bde3333e1f8aaa5d46ed73b32779430f2257ac4818ddf2a94fa57790e4fd4f48"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Animals",
+   "description": "Birds and animals from around the world.",
+   "cover": "classic/animals/cover.jpg",
+   "sortOrder": 1,
+   "levels": [
+    {
+     "id": "animals-01",
+     "number": 11,
+     "title": "MANNapoli 114281 birds drinking mosaic",
+     "image": "classic/animals/01.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "MANNapoli 114281 birds drinking mosaic",
+      "creator": "Jebulon",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:MANNapoli_114281_birds_drinking_mosaic.jpg"
+     },
+     "checksum": "5897e1d76fc5c4d94f5c80ea957d844aac57d6544052d40f032993a49e4fd094"
+    },
+    {
+     "id": "animals-02",
+     "number": 12,
+     "title": "Ganzenveer bedekt met dauw. (d.j.b.) 01",
+     "image": "classic/animals/02.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "Ganzenveer bedekt met dauw. (d.j.b.) 01",
+      "creator": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ganzenveer_bedekt_met_dauw._(d.j.b.)_01.jpg"
+     },
+     "checksum": "496888037c1a5b86d68f8475d28f793dbb6a6e8194c827b0caed311bd53895b1"
+    },
+    {
+     "id": "animals-03",
+     "number": 13,
+     "title": "Ganzenveer bedekt met dauw. (d.j.b.) 02",
+     "image": "classic/animals/03.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "Ganzenveer bedekt met dauw. (d.j.b.) 02",
+      "creator": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ganzenveer_bedekt_met_dauw._(d.j.b.)_02.jpg"
+     },
+     "checksum": "1b3a5ac458c75707c13b3ff9dfd6b96f743fbecd5ebfeb1d188437e9ae3d6044"
+    },
+    {
+     "id": "animals-04",
+     "number": 14,
+     "title": "Pink swanboat hosting a real bird on its head,",
+     "image": "classic/animals/04.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "Pink swanboat hosting a real bird on its head, on Shinobazu ",
+      "creator": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pink_swanboat_hosting_a_real_bird_on_its_head,_on_Shinobazu_Pond,_Ueno_Park,_Tokyo.jpg"
+     },
+     "checksum": "aa44bbb67c5d154ae99828dd1955128b8d84e9c9c92578cf47a843f296c9b38b"
+    },
+    {
+     "id": "animals-05",
+     "number": 15,
+     "title": "Donsveertje in het gras 26-04-2020. (actm.) 03",
+     "image": "classic/animals/05.jpg",
+     "pieceCount": 24,
+     "rows": 4,
+     "columns": 6,
+     "license": {
+      "title": "Donsveertje in het gras 26-04-2020. (actm.) 03",
+      "creator": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Donsveertje_in_het_gras_26-04-2020._(actm.)_03.jpg"
+     },
+     "checksum": "b038c168dec7e605c0a7c64dd8986769fcb753103d68c8e5ec032bcefc5c0bad"
+    },
+    {
+     "id": "animals-06",
+     "number": 16,
+     "title": "Donsveertje in het gras 26-04-2020. (actm.) 01",
+     "image": "classic/animals/06.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Donsveertje in het gras 26-04-2020. (actm.) 01",
+      "creator": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Donsveertje_in_het_gras_26-04-2020._(actm.)_01.jpg"
+     },
+     "checksum": "bf6a4a59d2945968166fdd011cb0d3891052dc9013bb4fcadb153ccea3d5c8e8"
+    },
+    {
+     "id": "animals-07",
+     "number": 17,
+     "title": "Donsveertje in het gras 26-04-2020. (actm.) 02",
+     "image": "classic/animals/07.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Donsveertje in het gras 26-04-2020. (actm.) 02",
+      "creator": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Donsveertje_in_het_gras_26-04-2020._(actm.)_02.jpg"
+     },
+     "checksum": "fcc48a1ebeea43e8279e581177ebb6332fc2839b6439ead057cee00b0f09968b"
+    },
+    {
+     "id": "animals-08",
+     "number": 18,
+     "title": "APA de Guaraqueçaba Cesar Augusto Chirosa Horie",
+     "image": "classic/animals/08.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "APA de Guaraqueçaba Cesar Augusto Chirosa Horie (43)",
+      "creator": "Cesar Augusto Chirosa Horie",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:APA_de_Guaraque%C3%A7aba_Cesar_Augusto_Chirosa_Horie_(43).jpg"
+     },
+     "checksum": "bc1d81db55b168ae19e57284a6e88eabc588e727f2aaaa4b64b6df2c60606b6a"
+    },
+    {
+     "id": "animals-09",
+     "number": 19,
+     "title": "A natural disasters affect birds at West Bengal",
+     "image": "classic/animals/09.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "A natural disasters affect birds at West Bengal in June 25, ",
+      "creator": "TAPAS KUMAR HALDER",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_natural_disasters_affect_birds_at_West_Bengal_in_June_25,_2021-0010.jpg"
+     },
+     "checksum": "18cbb0237bd338457a8ea4a98cfe7914f640c41e966cf7059e27973a37383713"
+    },
+    {
+     "id": "animals-10",
+     "number": 20,
+     "title": "At At Santa Cruz de Tenerife 2023 131",
+     "image": "classic/animals/10.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "At At Santa Cruz de Tenerife 2023 131",
+      "creator": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:At_At_Santa_Cruz_de_Tenerife_2023_131.jpg"
+     },
+     "checksum": "0acf1c555e004e004fc8879bdb3ba526751fe55b3ef97ce42f31c8569b349fc5"
+    }
+   ]
+  },
+  {
+   "id": "ocean",
+   "title": "Ocean & Water",
+   "description": "Coastlines, waves and blue water.",
+   "cover": "classic/ocean/cover.jpg",
+   "sortOrder": 2,
+   "levels": [
+    {
+     "id": "ocean-01",
+     "number": 21,
+     "title": "Anjuna Beach 25012016",
+     "image": "classic/ocean/01.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Anjuna Beach 25012016",
+      "creator": "Nikhilb239",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anjuna_Beach_25012016.jpg"
+     },
+     "checksum": "b436f897223aee5440998213f7c3deacbec936d329aa068da191d0f6ad24a7d9"
+    },
+    {
+     "id": "ocean-02",
+     "number": 22,
+     "title": "Anjuna Beach 2 25012016",
+     "image": "classic/ocean/02.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Anjuna Beach 2 25012016",
+      "creator": "Nikhilb239",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anjuna_Beach_2_25012016.jpg"
+     },
+     "checksum": "f091dea4aba50c5509bb4c15f75a9a37826efe4e48a66c86b1b36e5b7d213456"
+    },
+    {
+     "id": "ocean-03",
+     "number": 23,
+     "title": "003 2015 06 02 Segelboote und Großsegler",
+     "image": "classic/ocean/03.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "003 2015 06 02 Segelboote und Großsegler",
+      "creator": "Friedrich Haag",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:003_2015_06_02_Segelboote_und_Gro%C3%9Fsegler.jpg"
+     },
+     "checksum": "4518e1a094c22cf9fe9e89c0766adaf938e618e29f4637bf963aae06f24c9c44"
+    },
+    {
+     "id": "ocean-04",
+     "number": 24,
+     "title": "Cape Otway (AU), Cape Otway Lighthouse -- 2019",
+     "image": "classic/ocean/04.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Cape Otway (AU), Cape Otway Lighthouse -- 2019 -- 1230",
+      "creator": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cape_Otway_(AU),_Cape_Otway_Lighthouse_--_2019_--_1230.jpg"
+     },
+     "checksum": "73b0d03420802f272ca726b425865c7ec5ff62523d853cd462a2da19436d059d"
+    },
+    {
+     "id": "ocean-05",
+     "number": 25,
+     "title": "Cape Fiolent, Crimea",
+     "image": "classic/ocean/05.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Cape Fiolent, Crimea",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cape_Fiolent,_Crimea.jpg"
+     },
+     "checksum": "e7e7b3225d812ae786a3973a71c74d484d2de846c8ffbc278d5633d1f74b5c47"
+    },
+    {
+     "id": "ocean-06",
+     "number": 26,
+     "title": "Beach of Cape Fiolent, Crimea",
+     "image": "classic/ocean/06.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Beach of Cape Fiolent, Crimea",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beach_of_Cape_Fiolent,_Crimea.jpg"
+     },
+     "checksum": "255635c6ccdf2052a6455a02af030bccfdd866edfbc63f6d0f328d04fe18345f"
+    },
+    {
+     "id": "ocean-07",
+     "number": 27,
+     "title": "Cape Fiolent at sunset, Crimea",
+     "image": "classic/ocean/07.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Cape Fiolent at sunset, Crimea",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cape_Fiolent_at_sunset,_Crimea.jpg"
+     },
+     "checksum": "4c7f6e79e1cb53bdf99381a38d9a04b7c2ccd80c691f51f5f3fa74159192fe48"
+    },
+    {
+     "id": "ocean-08",
+     "number": 28,
+     "title": "Black Sea, Fiolent, Crimea",
+     "image": "classic/ocean/08.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Black Sea, Fiolent, Crimea",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Sea,_Fiolent,_Crimea.jpg"
+     },
+     "checksum": "cc605c0f01c9321f411d39f2ce18418d4a238af589020fd874588e0859ba967b"
+    },
+    {
+     "id": "ocean-09",
+     "number": 29,
+     "title": "Arambol, Goa, Art performer at sunset",
+     "image": "classic/ocean/09.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Arambol, Goa, Art performer at sunset",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arambol,_Goa,_Art_performer_at_sunset.jpg"
+     },
+     "checksum": "d71f2c7d15c5fb2349556f4a7932222c4faa863bf895c89da99ba66653188b8e"
+    },
+    {
+     "id": "ocean-10",
+     "number": 30,
+     "title": "Andaman Sea, Andaman Islands",
+     "image": "classic/ocean/10.jpg",
+     "pieceCount": 36,
+     "rows": 6,
+     "columns": 6,
+     "license": {
+      "title": "Andaman Sea, Andaman Islands",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Andaman_Sea,_Andaman_Islands.jpg"
+     },
+     "checksum": "229524b56c529c7a35adc695adc18a8a22f337b660f1e828db45bcbbf9dc1563"
+    }
+   ]
+  },
+  {
+   "id": "cities",
+   "title": "Cities & Travel",
+   "description": "Streets, landmarks and travel views.",
+   "cover": "classic/cities/cover.jpg",
+   "sortOrder": 3,
+   "levels": [
+    {
+     "id": "cities-01",
+     "number": 31,
+     "title": "07-15 Auf dem Flohmarkt- Alter",
+     "image": "classic/cities/01.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "2007-07-15 Auf dem Flohmarkt- Alter Blaupunkt-Fernseher (Mod",
+      "creator": "Eckhard Henkel",
+      "license": "CC BY-SA 3.0 de",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:2007-07-15_Auf_dem_Flohmarkt-_Alter_Blaupunkt-Fernseher_(Modell-)_mit_Hirschmann_%E2%80%9EZifa_100%E2%80%9C_(Zimmer-Fernseh-Antenne),_Beiname_%E2%80%9ELibelle%E2%80%9C,_Baujahr_ca._1957_IMG_2952.jpg"
+     },
+     "checksum": "77fd7e6d5c94988d36a1dd00bb8db147224f1fd8b0ec094b1dc582186082b7fa"
+    },
+    {
+     "id": "cities-02",
+     "number": 32,
+     "title": "Avenida de la Unión, Bucarest, Rumanía,",
+     "image": "classic/cities/02.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Avenida de la Unión, Bucarest, Rumanía, 2016-05-29, DD 57",
+      "creator": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Avenida_de_la_Uni%C3%B3n,_Bucarest,_Ruman%C3%ADa,_2016-05-29,_DD_57.jpg"
+     },
+     "checksum": "d83b57ac0792399f853238315fe157db38b5cb8a9f1ca220a1ae69d607421b99"
+    },
+    {
+     "id": "cities-03",
+     "number": 33,
+     "title": "Avenida de la Unión, Bucarest, Rumanía,",
+     "image": "classic/cities/03.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Avenida de la Unión, Bucarest, Rumanía, 2016-05-29, DD 58",
+      "creator": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Avenida_de_la_Uni%C3%B3n,_Bucarest,_Ruman%C3%ADa,_2016-05-29,_DD_58.jpg"
+     },
+     "checksum": "060ce562b1735a681a9647f5125dc85e76fdd1f2d9026c3ffc4504633808dc91"
+    },
+    {
+     "id": "cities-04",
+     "number": 34,
+     "title": "Rangun, Ulica Maha Bandula widziana z Pagody",
+     "image": "classic/cities/04.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "2016 Rangun, Ulica Maha Bandula widziana z Pagody Sule (03)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Rangun,_Ulica_Maha_Bandula_widziana_z_Pagody_Sule_(03).jpg"
+     },
+     "checksum": "aa89cb873f6292c07b031559e1a5180a3157b9383cbc92c1fefc5a3e5f04273c"
+    },
+    {
+     "id": "cities-05",
+     "number": 35,
+     "title": "Calle de la Conciliación, Ciudad del Vaticano,",
+     "image": "classic/cities/05.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Calle de la Conciliación, Ciudad del Vaticano, 2022-09-14, D",
+      "creator": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Calle_de_la_Conciliaci%C3%B3n,_Ciudad_del_Vaticano,_2022-09-14,_DD_01-03_HDR.jpg"
+     },
+     "checksum": "a178ce045e6833299681f6378d52479716db9ad083114fed8effbe999ed434b8"
+    },
+    {
+     "id": "cities-06",
+     "number": 36,
+     "title": "Al Sa'a Square",
+     "image": "classic/cities/06.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Al Sa'a Square (DSC03620)",
+      "creator": "Trougnouf (Benoit Brummer)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Al_Sa%27a_Square_(DSC03620).jpg"
+     },
+     "checksum": "b8037dc7231f9abd054ca4c6d21608ef66451e44d812ea034dfd97cee0fc2d76"
+    },
+    {
+     "id": "cities-07",
+     "number": 37,
+     "title": "Building with a pink neon sign in Nablus",
+     "image": "classic/cities/07.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Building with a pink neon sign in Nablus (DSC03938)",
+      "creator": "Trougnouf (Benoit Brummer)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Building_with_a_pink_neon_sign_in_Nablus_(DSC03938).jpg"
+     },
+     "checksum": "ad50adc06ca8466710e57708f5f37e7be84591d2d68afb5149e003a8bce19ddc"
+    },
+    {
+     "id": "cities-08",
+     "number": 38,
+     "title": "At London 2024 102",
+     "image": "classic/cities/08.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "At London 2024 102",
+      "creator": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:At_London_2024_102.jpg"
+     },
+     "checksum": "6c0ba38a423d726f866b44e8e8c9bcea821e4b51fb0e8552a33bc0263587474d"
+    },
+    {
+     "id": "cities-09",
+     "number": 39,
+     "title": "At Oxford 2024 049",
+     "image": "classic/cities/09.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "At Oxford 2024 049",
+      "creator": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:At_Oxford_2024_049.jpg"
+     },
+     "checksum": "cd8191009707b91e7cd5348cfce868e6a924025e262dbefe193059997cf86f3a"
+    },
+    {
+     "id": "cities-10",
+     "number": 40,
+     "title": "At Oxford 2024 050",
+     "image": "classic/cities/10.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "At Oxford 2024 050",
+      "creator": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:At_Oxford_2024_050.jpg"
+     },
+     "checksum": "05594ed23996c11d91bacbb1f75a98c44eb781e4f40b770b3f7fbdfe260d97fa"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Food & Treats",
+   "description": "Bright food, fruit and sweet treats.",
+   "cover": "classic/food/cover.jpg",
+   "sortOrder": 4,
+   "levels": [
+    {
+     "id": "food-01",
+     "number": 41,
+     "title": "Brioche aux pépites de chocolat",
+     "image": "classic/food/01.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Brioche aux pépites de chocolat",
+      "creator": "Jebulon",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Brioche_aux_p%C3%A9pites_de_chocolat.jpg"
+     },
+     "checksum": "d0373bfc10c8c3fe4ba7b0db9e260108013da4f41b2c505ac624925e70ac3a97"
+    },
+    {
+     "id": "food-02",
+     "number": 42,
+     "title": "0726 Birds on stick Shanghai Qibao Imgp1996",
+     "image": "classic/food/02.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "20090726 Birds on stick Shanghai Qibao Imgp1996",
+      "creator": "Jakub Hałun",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20090726_Birds_on_stick_Shanghai_Qibao_Imgp1996.jpg"
+     },
+     "checksum": "5505e6b1a5c82c9b46819f8590413d196e5ff6f79a10a9aab1a93cb7c3977fe1"
+    },
+    {
+     "id": "food-03",
+     "number": 43,
+     "title": "Ben Thanh, Ciudad Ho Chi Minh, Vietnam,",
+     "image": "classic/food/03.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Ben Thanh, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 04",
+      "creator": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_04.JPG"
+     },
+     "checksum": "73b7438b0639f835bfac0fc41bf21f744b23744c980ce35256f1b2d625caddc4"
+    },
+    {
+     "id": "food-04",
+     "number": 44,
+     "title": "Avocado red peppers",
+     "image": "classic/food/04.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Avocado red peppers",
+      "creator": "Nikodem Nijaki",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Avocado_red_peppers.jpg"
+     },
+     "checksum": "1bff1151c9552e1227b2931254babfae4014438f85a5d6a68125d3b30f4bcfe5"
+    },
+    {
+     "id": "food-05",
+     "number": 45,
+     "title": "Boucherie in São Paulo City",
+     "image": "classic/food/05.jpg",
+     "pieceCount": 48,
+     "rows": 6,
+     "columns": 8,
+     "license": {
+      "title": "Boucherie in São Paulo City",
+      "creator": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Boucherie_in_S%C3%A3o_Paulo_City.jpg"
+     },
+     "checksum": "fb8813fbe0aa5ec8e0a78980b532568b24f850474b7f0da4e870b80f05453506"
+    },
+    {
+     "id": "food-06",
+     "number": 46,
+     "title": "Prowincja Kotajk, Stragany z jedzeniem przed",
+     "image": "classic/food/06.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "2014 Prowincja Kotajk, Stragany z jedzeniem przed klasztorem",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Prowincja_Kotajk,_Stragany_z_jedzeniem_przed_klasztorem_Geghard_(04).jpg"
+     },
+     "checksum": "f8a50d4b0a89fe6dcc7a42a4f8e31b50358c5a28b20808c12880625d75cffbdd"
+    },
+    {
+     "id": "food-07",
+     "number": 47,
+     "title": "\"Roka\" brand chocolate wafer balls, 2015-06-06",
+     "image": "classic/food/07.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "\"Roka\" brand chocolate wafer balls, 2015-06-06",
+      "creator": "Crisco 1492",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%22Roka%22_brand_chocolate_wafer_balls,_2015-06-06.jpg"
+     },
+     "checksum": "af2cf1fce683af9f71e061f4f45013a40e2aa6d5bd8281b69012529d9b5a51f9"
+    },
+    {
+     "id": "food-08",
+     "number": 48,
+     "title": "Caqui chocolate em fundo preto 01",
+     "image": "classic/food/08.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Caqui chocolate em fundo preto 01",
+      "creator": "Rodrigo.Argenton",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Caqui_chocolate_em_fundo_preto_01.jpg"
+     },
+     "checksum": "b83f644a6061701be278f51e1f93a2034094de83ec9a7e194a8663dcf510f328"
+    },
+    {
+     "id": "food-09",
+     "number": 49,
+     "title": "Caqui chocolate em fundo preto 02",
+     "image": "classic/food/09.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Caqui chocolate em fundo preto 02",
+      "creator": "Rodrigo.Argenton",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Caqui_chocolate_em_fundo_preto_02.jpg"
+     },
+     "checksum": "31cfe8f1352b453a4be625313c91dc33926934f99c485371b1f540e0148d0cdf"
+    },
+    {
+     "id": "food-10",
+     "number": 50,
+     "title": "Banyuwangi Indonesia Onde-onde-01",
+     "image": "classic/food/10.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Banyuwangi Indonesia Onde-onde-01",
+      "creator": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Banyuwangi_Indonesia_Onde-onde-01.jpg"
+     },
+     "checksum": "57b24d0de903c94cc6b9cfa913cbeaeb9c929d8d46640d7a1fa3e3321d52ebf8"
+    }
+   ]
+  },
+  {
+   "id": "flowers",
+   "title": "Flowers & Gardens",
+   "description": "Blooms, gardens and soft colors.",
+   "cover": "classic/flowers/cover.jpg",
+   "sortOrder": 5,
+   "levels": [
+    {
+     "id": "flowers-01",
+     "number": 51,
+     "title": "Alleculinae sp",
+     "image": "classic/flowers/01.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Alleculinae sp",
+      "creator": "Alvesgaspar",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Alleculinae_sp.jpg"
+     },
+     "checksum": "f814ae0e725860dcfa55b025913b5e5f4a7dc6a87475f3e84d52b7fc19600987"
+    },
+    {
+     "id": "flowers-02",
+     "number": 52,
+     "title": "Aeonium leucobleferum PICT0923",
+     "image": "classic/flowers/02.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Aeonium leucobleferum PICT0923",
+      "creator": "Opuntia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeonium_leucobleferum_PICT0923.jpg"
+     },
+     "checksum": "961c5e464a7daf4dd5328c620865fe97150ce7887aacde9658d8426a7fb824c0"
+    },
+    {
+     "id": "flowers-03",
+     "number": 53,
+     "title": "Aeonium dodrantale PICT1759",
+     "image": "classic/flowers/03.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Aeonium dodrantale PICT1759",
+      "creator": "Opuntia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeonium_dodrantale_PICT1759.jpg"
+     },
+     "checksum": "c0258ad4d20ed18d12d8403a0c1661f801677443e6b982825525382522ee0825"
+    },
+    {
+     "id": "flowers-04",
+     "number": 54,
+     "title": "Acanthus 02",
+     "image": "classic/flowers/04.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Acanthus 02",
+      "creator": "Marc Ryckaert (MJJR)",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Acanthus_02.jpg"
+     },
+     "checksum": "8504c1a71a5222548caaf0c89d485f374e75d9381040c15136bbf735d3c3da42"
+    },
+    {
+     "id": "flowers-05",
+     "number": 55,
+     "title": "Alpen Gelbling, Colias phicomone, Arnica",
+     "image": "classic/flowers/05.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Alpen Gelbling, Colias phicomone, Arnica montana 1",
+      "creator": "Böhringer Friedrich",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpen_Gelbling,_Colias_phicomone,_Arnica_montana_1.JPG"
+     },
+     "checksum": "271ad2ce16b8c603143e4ecbbfd964ef81a7f855b75281d69435f26f48857fba"
+    },
+    {
+     "id": "flowers-06",
+     "number": 56,
+     "title": "Alpinia purpurata",
+     "image": "classic/flowers/06.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Alpinia purpurata",
+      "creator": "Martin Rulsch, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpinia_purpurata.jpg"
+     },
+     "checksum": "4049e9e7a5f2a1c1244b8522dc7479d13cdcbc54ccf0ddbe1fc29d94703f97f5"
+    },
+    {
+     "id": "flowers-07",
+     "number": 57,
+     "title": "Alppiasteri 1",
+     "image": "classic/flowers/07.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Alppiasteri 1",
+      "creator": "kallerna",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alppiasteri_1.jpg"
+     },
+     "checksum": "cee7245f7ff33d0d8c16a296e86d68091e9ec9ccdfa73c4737d8bcecdc484282"
+    },
+    {
+     "id": "flowers-08",
+     "number": 58,
+     "title": "07-25 21-30-17-flower",
+     "image": "classic/flowers/08.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "2011-07-25 21-30-17-flower",
+      "creator": "Thomas Bresson",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2011-07-25_21-30-17-flower.jpg"
+     },
+     "checksum": "9c1c7ecc1167637603d1113bc021ec4c8ac9c2438262e06c2a2e51cf1bd65e20"
+    },
+    {
+     "id": "flowers-09",
+     "number": 59,
+     "title": "Aeonium arboreum 01",
+     "image": "classic/flowers/09.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Aeonium arboreum 01",
+      "creator": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeonium_arboreum_01.jpg"
+     },
+     "checksum": "7e8d7e59ef2bb783e6e17c2658f27b11a8d2161c6b74cab9f88d4183b08bd6c2"
+    },
+    {
+     "id": "flowers-10",
+     "number": 60,
+     "title": "Acantholimon libanoticum 1",
+     "image": "classic/flowers/10.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Acantholimon libanoticum 1",
+      "creator": "Gidip",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Acantholimon_libanoticum_1.jpg"
+     },
+     "checksum": "fa80d534e19013175cf431cb20487afe0c23962e11f5faa83c6e9926e106bce1"
+    }
+   ]
+  },
+  {
+   "id": "mountains",
+   "title": "Mountains & Snow",
+   "description": "Peaks, clouds and wide horizons.",
+   "cover": "classic/mountains/cover.jpg",
+   "sortOrder": 6,
+   "levels": [
+    {
+     "id": "mountains-01",
+     "number": 61,
+     "title": "Abudelauri valley under clouds, early summer,",
+     "image": "classic/mountains/01.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Abudelauri valley under clouds, early summer, Georgia",
+      "creator": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Abudelauri_valley_under_clouds,_early_summer,_Georgia.jpg"
+     },
+     "checksum": "d57fb691db1feaeb1c96fde4e62a68b005e05b0fd94c541814af3fc659bdf52a"
+    },
+    {
+     "id": "mountains-02",
+     "number": 62,
+     "title": "Aconcagua Provincial Park 04",
+     "image": "classic/mountains/02.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Aconcagua Provincial Park 04",
+      "creator": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aconcagua_Provincial_Park_04.jpg"
+     },
+     "checksum": "a78a71e368a59b6970c048a736a33dd04d3b7ac5e75e1332d12969a191926f8b"
+    },
+    {
+     "id": "mountains-03",
+     "number": 63,
+     "title": "01 Magura, Romania - Piatra Craiului mountains",
+     "image": "classic/mountains/03.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "01 Magura, Romania - Piatra Craiului mountains",
+      "creator": "Marek Ślusarczyk (Tupungato) Photo gallery",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:01_Magura,_Romania_-_Piatra_Craiului_mountains.jpg"
+     },
+     "checksum": "4c079adb9dd86894010e5d37311d5acf172b00a87bdf845670161cb93959e5ee"
+    },
+    {
+     "id": "mountains-04",
+     "number": 64,
+     "title": "Blue Mountains National Park (AU), Three",
+     "image": "classic/mountains/04.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Blue Mountains National Park (AU), Three Sisters -- 2019 -- ",
+      "creator": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1946.jpg"
+     },
+     "checksum": "1ff990f3ebaabea63942cabb83eeea40ca7a234764391c346b71ce0f416f8fd5"
+    },
+    {
+     "id": "mountains-05",
+     "number": 65,
+     "title": "Blue Mountains National Park (AU), Three",
+     "image": "classic/mountains/05.jpg",
+     "pieceCount": 72,
+     "rows": 8,
+     "columns": 9,
+     "license": {
+      "title": "Blue Mountains National Park (AU), Three Sisters -- 2019 -- ",
+      "creator": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1987-9.jpg"
+     },
+     "checksum": "7da46cb57ed5e0294b8069c6f41c9a7cae3578d3674ad26bfa74c694254ed396"
+    },
+    {
+     "id": "mountains-06",
+     "number": 66,
+     "title": "Blue Mountains National Park (AU), Three",
+     "image": "classic/mountains/06.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Blue Mountains National Park (AU), Three Sisters -- 2019 -- ",
+      "creator": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1983.jpg"
+     },
+     "checksum": "ebe69874f6d0d9319dde68e5d8107affa5a3c6d4a1d1ad6874768dc0c4f782a0"
+    },
+    {
+     "id": "mountains-07",
+     "number": 67,
+     "title": "Akka massif seen along the Padjelantaleden in",
+     "image": "classic/mountains/07.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Akka massif seen along the Padjelantaleden in Stora Sjöfalle",
+      "creator": "Trougnouf (Benoit Brummer)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Akka_massif_seen_along_the_Padjelantaleden_in_Stora_Sj%C3%B6fallet_National_Park_(DSCF0983).jpg"
+     },
+     "checksum": "919b1694d5cad4f7d0a670975caae8e912a34aa6286ff2dae83e1c5efb615a69"
+    },
+    {
+     "id": "mountains-08",
+     "number": 68,
+     "title": "A tree and a mountain along the Padjelantaleden",
+     "image": "classic/mountains/08.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "A tree and a mountain along the Padjelantaleden (DSCF1065)",
+      "creator": "Trougnouf (Benoit Brummer)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_tree_and_a_mountain_along_the_Padjelantaleden_(DSCF1065).jpg"
+     },
+     "checksum": "c887b9e986e0f97ffa7d3d4d7eb7989a597f576bc5c0569fcc8fa03cfa19ad4c"
+    },
+    {
+     "id": "mountains-09",
+     "number": 69,
+     "title": "An abundance of trees surrounding",
+     "image": "classic/mountains/09.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "An abundance of trees surrounding Sjábttjakjávrre (DSCF2599)",
+      "creator": "Trougnouf (Benoit Brummer)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:An_abundance_of_trees_surrounding_Sj%C3%A1bttjakj%C3%A1vrre_(DSCF2599).jpg"
+     },
+     "checksum": "89b1453f7c0e2b9eeba8993b5d7558a670197f5d58dba2210375557fd0482ebc"
+    },
+    {
+     "id": "mountains-10",
+     "number": 70,
+     "title": "0313 Views from Rechelkopf 03",
+     "image": "classic/mountains/10.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "20210313 Views from Rechelkopf 03",
+      "creator": "Flocci Nivis",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20210313_Views_from_Rechelkopf_03.jpg"
+     },
+     "checksum": "7ce62739faaa7e338f618f6b0c2a18cc55c6b3f303bced0a63a95fcf88753c56"
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "title": "Art & Patterns",
+   "description": "Paintings, color and texture.",
+   "cover": "classic/patterns/cover.jpg",
+   "sortOrder": 7,
+   "levels": [
+    {
+     "id": "patterns-01",
+     "number": 71,
+     "title": "Bellarie, druhé patro, putti",
+     "image": "classic/patterns/01.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Bellarie, druhé patro, putti",
+      "creator": "Juan de Vojníkov",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bellarie,_druh%C3%A9_patro,_putti.JPG"
+     },
+     "checksum": "5b0e98e8d5399dd15495bc9a01d697e3e1e9f8a02ecfb919db39e07b6fcdd3ca"
+    },
+    {
+     "id": "patterns-02",
+     "number": 72,
+     "title": "Ein Karem BW 8",
+     "image": "classic/patterns/02.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Ein Karem BW 8",
+      "creator": "Berthold Werner",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ein_Karem_BW_8.jpg"
+     },
+     "checksum": "77891e29a3e4b525dfc21df852cd7228eb6154a3c665e64fef759d68257e0b3b"
+    },
+    {
+     "id": "patterns-03",
+     "number": 73,
+     "title": "Ferdinand Foch Marcel Baschet 1925",
+     "image": "classic/patterns/03.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Ferdinand Foch Marcel Baschet 1925",
+      "creator": "Marcel Baschet",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Ferdinand_Foch_Marcel_Baschet_1925.jpg"
+     },
+     "checksum": "c4040aca502fa6d8e268ecb38fe60c138273ca389f9a6348f0c52a6abd95b244"
+    },
+    {
+     "id": "patterns-04",
+     "number": 74,
+     "title": "Deesis mosaic Hagia Sophia",
+     "image": "classic/patterns/04.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Deesis mosaic Hagia Sophia",
+      "creator": "Photograph: Myrabella",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Deesis_mosaic_Hagia_Sophia.jpg"
+     },
+     "checksum": "0b0ccf6f81e8ffe985837451a542c31f18fa997e4a6da9c46fe02ffd9713ba0c"
+    },
+    {
+     "id": "patterns-05",
+     "number": 75,
+     "title": "Chapalmalania",
+     "image": "classic/patterns/05.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Chapalmalania",
+      "creator": "Monkeysdrawer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chapalmalania.jpg"
+     },
+     "checksum": "22f961ab241b5ccd35eaec2a2e59f213d9100e3751b93e68c7dede1d9ae0cd9b"
+    },
+    {
+     "id": "patterns-06",
+     "number": 76,
+     "title": "God the Father and angels, Pietro Perugino,",
+     "image": "classic/patterns/06.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "God the Father and angels, Pietro Perugino, Stanza dell'Ince",
+      "creator": "Pietro Perugino",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:God_the_Father_and_angels,_Pietro_Perugino,_Stanza_dell%27Incendio_di_Borgo,_medalion,_part_of_the_ceiling,_Vatican_City_1.jpg"
+     },
+     "checksum": "1dcdf59d888a514075f1322816d74258b2ef96bb0c9dc8537b9bf6f6952efad1"
+    },
+    {
+     "id": "patterns-07",
+     "number": 77,
+     "title": "Fresco of Augustus that he sees the plans for",
+     "image": "classic/patterns/07.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Fresco of Augustus that he sees the plans for the Altar of P",
+      "creator": "Livioandronico2013",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fresco_of_Augustus_that_he_sees_the_plans_for_the_Altar_of_Peace.jpg"
+     },
+     "checksum": "5583b49bc9e679fee43a7bb9958dcc36229a047f53c22e3c2787fff21ad68dab"
+    },
+    {
+     "id": "patterns-08",
+     "number": 78,
+     "title": "Fodboldspillere. Sofus header.",
+     "image": "classic/patterns/08.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "Fodboldspillere. Sofus header.",
+      "creator": "Harald Giersing",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Fodboldspillere._Sofus_header..jpg"
+     },
+     "checksum": "633cb6f1d7ca642b373caefcbda2b3c7dd92c53d28269304662dd62d9dcc38f9"
+    },
+    {
+     "id": "patterns-09",
+     "number": 79,
+     "title": "By the Sea Nicolae Grigorescu",
+     "image": "classic/patterns/09.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "By the Sea Nicolae Grigorescu",
+      "creator": "Nicolae Grigorescu",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:By_the_Sea_Nicolae_Grigorescu.jpg"
+     },
+     "checksum": "0bb68f2d1b7e753dcd51f638b75b200b30d0d7caa2d6c1338803fc68dda0acc6"
+    },
+    {
+     "id": "patterns-10",
+     "number": 80,
+     "title": "0601 Obraz św. Barbary muzeum w Bardejowie 1120",
+     "image": "classic/patterns/10.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "20180601 Obraz św. Barbary muzeum w Bardejowie 1120 3455 DxO",
+      "creator": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20180601_Obraz_%C5%9Bw._Barbary_muzeum_w_Bardejowie_1120_3455_DxO.jpg"
+     },
+     "checksum": "218f849e54f1a64fb0296195fdf825f50a3fe46da546d4a04b5ec214c41563ef"
+    }
+   ]
+  },
+  {
+   "id": "sky",
+   "title": "Sky & Sunsets",
+   "description": "Warm light, clouds and evening skies.",
+   "cover": "classic/sky/cover.jpg",
+   "sortOrder": 8,
+   "levels": [
+    {
+     "id": "sky-01",
+     "number": 81,
+     "title": "09-04 Черноморская вода. Севастополь",
+     "image": "classic/sky/01.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "2012-09-04 Черноморская вода. Севастополь (1)",
+      "creator": "This photography was created by Artem Topchiy (user Art-top). Other photos see h",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2012-09-04_%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B4%D0%B0._%D0%A1%D0%B5%D0%B2%D0%B0%D1%81%D1%82%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C_(1).jpg"
+     },
+     "checksum": "1b9c2eefb68673cd90d819d15352c1d280c1dd63bee9e7e0d2c6ae34e5448a1d"
+    },
+    {
+     "id": "sky-02",
+     "number": 82,
+     "title": "Aerial-Mount of Olives",
+     "image": "classic/sky/02.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "2013-Aerial-Mount of Olives",
+      "creator": "Godot13",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2013-Aerial-Mount_of_Olives.jpg"
+     },
+     "checksum": "1f197986c8f8c6b76dae71b90770fd1ae15c51afdc68ec794798cdd174f054d6"
+    },
+    {
+     "id": "sky-03",
+     "number": 83,
+     "title": "Hotel e costa de Funchal. Madeira. Portugal-117",
+     "image": "classic/sky/03.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "2016 Hotel e costa de Funchal. Madeira. Portugal-117",
+      "creator": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Hotel_e_costa_de_Funchal._Madeira._Portugal-117.jpg"
+     },
+     "checksum": "e6ab7afd0fe1204ac1387b49c7c8a5d1ef9319f678bf848bcd8492b7837d543a"
+    },
+    {
+     "id": "sky-04",
+     "number": 84,
+     "title": "0728 Mandalay Palace 5732",
+     "image": "classic/sky/04.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "20160728 Mandalay Palace 5732",
+      "creator": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20160728_Mandalay_Palace_5732.jpg"
+     },
+     "checksum": "776466f5f03c26e08cc0cf955ed6a80aa2c59fc84e17cc50b4e4bd2f78a00f8b"
+    },
+    {
+     "id": "sky-05",
+     "number": 85,
+     "title": "0728 Mandalay 5724 DxO",
+     "image": "classic/sky/05.jpg",
+     "pieceCount": 100,
+     "rows": 10,
+     "columns": 10,
+     "license": {
+      "title": "20160728 Mandalay 5724 DxO",
+      "creator": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20160728_Mandalay_5724_DxO.jpg"
+     },
+     "checksum": "9461be3986d9781d32bc58cb7307f955e70dc8b8ce2074b5434cede396393104"
+    },
+    {
+     "id": "sky-06",
+     "number": 86,
+     "title": "Kampot, Zachód słońca nad rzeką Praek Tuek Chhu",
+     "image": "classic/sky/06.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "2016 Kampot, Zachód słońca nad rzeką Praek Tuek Chhu (03)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_rzek%C4%85_Praek_Tuek_Chhu_(03).jpg"
+     },
+     "checksum": "f387aed7f21add33b80594e87a8e2afd688618978ae71285a7dd8c300c3b517f"
+    },
+    {
+     "id": "sky-07",
+     "number": 87,
+     "title": "Kampot, Zachód słońca nad rzeką Praek Tuek Chhu",
+     "image": "classic/sky/07.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "2016 Kampot, Zachód słońca nad rzeką Praek Tuek Chhu (06)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_rzek%C4%85_Praek_Tuek_Chhu_(06).jpg"
+     },
+     "checksum": "7bc320151e0a8baf5ab4fdaebe8ade2618781e260791e971aeec0dd25f0e20a4"
+    },
+    {
+     "id": "sky-08",
+     "number": 88,
+     "title": "Kampot, Zachód słońca nad rzeką Praek Tuek Chhu",
+     "image": "classic/sky/08.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "2016 Kampot, Zachód słońca nad rzeką Praek Tuek Chhu (19)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_rzek%C4%85_Praek_Tuek_Chhu_(19).jpg"
+     },
+     "checksum": "bb76b07d02c4165c5a745a0e046f37cbae09236a78bcda61f7f2df86db8f55d3"
+    },
+    {
+     "id": "sky-09",
+     "number": 89,
+     "title": "Kampot, Zachód słońca nad rzeką Praek Tuek Chhu",
+     "image": "classic/sky/09.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "2016 Kampot, Zachód słońca nad rzeką Praek Tuek Chhu (20)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_rzek%C4%85_Praek_Tuek_Chhu_(20).jpg"
+     },
+     "checksum": "cd3f3794154c4b0af29df394d5cdf371c29118ed6b6d82e51caba5749dd1a45d"
+    },
+    {
+     "id": "sky-10",
+     "number": 90,
+     "title": "Kampot, Zachód słońca nad rzeką Praek Tuek Chhu",
+     "image": "classic/sky/10.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "2016 Kampot, Zachód słońca nad rzeką Praek Tuek Chhu (22)",
+      "creator": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_rzek%C4%85_Praek_Tuek_Chhu_(22).jpg"
+     },
+     "checksum": "e81ab5719d5eeae90d08507a5fec99ed803415ee410f79162d2b6896ddbc34c5"
+    }
+   ]
+  },
+  {
+   "id": "cozy",
+   "title": "Cozy Home",
+   "description": "Furniture, warm rooms and small comforts.",
+   "cover": "classic/cozy/cover.jpg",
+   "sortOrder": 9,
+   "levels": [
+    {
+     "id": "cozy-01",
+     "number": 91,
+     "title": "Cupboard in Malbork",
+     "image": "classic/cozy/01.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Cupboard in Malbork",
+      "creator": "DerHexer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cupboard_in_Malbork.jpg"
+     },
+     "checksum": "1d48ce9050ae207ded39e0c76ba58699967a767fed88bdf52a3ceb127617cb86"
+    },
+    {
+     "id": "cozy-02",
+     "number": 92,
+     "title": "Coffre à bijoux Marie Antoinette Dauphine",
+     "image": "classic/cozy/02.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Coffre à bijoux Marie Antoinette Dauphine Martin Carlin V580",
+      "creator": "Martin Carlin (Allemagne, Bade, vers 1730 - Paris 1785), maître en 1766",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Coffre_%C3%A0_bijoux_Marie_Antoinette_Dauphine_Martin_Carlin_V5807.jpg"
+     },
+     "checksum": "82e35c7765417ffec41fa76690b5d675c366ba940ac294e51bbbeedf230c777e"
+    },
+    {
+     "id": "cozy-03",
+     "number": 93,
+     "title": "Bonheur-du-Jour att. Riesener petits",
+     "image": "classic/cozy/03.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Bonheur-du-Jour att. Riesener petits appartements reine Vers",
+      "creator": "Roger van der Cruse dit Lacroix (1728-1799) RVLC",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Bonheur-du-Jour_att._Riesener_petits_appartements_reine_Versailles.jpg"
+     },
+     "checksum": "e1d9facf3e9caffedab4d70b5bae1476accc36618d17a41d469578204313f0a9"
+    },
+    {
+     "id": "cozy-04",
+     "number": 94,
+     "title": "Château de Versailles, appartements du Dauphin",
+     "image": "classic/cozy/04.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Château de Versailles, appartements du Dauphin et de la Daup",
+      "creator": "Coyau",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles,_appartements_du_Dauphin_et_de_la_Dauphine,_seconde_antichambre_du_Dauphin,_grande_console,_Claude-Charles_Saunier_01-black_bg.jpg"
+     },
+     "checksum": "98204ecf1bb95540237db9566497cd12bee40a141244ee300c8577a7f5f43c31"
+    },
+    {
+     "id": "cozy-05",
+     "number": 95,
+     "title": "Cabinet dore Marie-Antoinette Versailles",
+     "image": "classic/cozy/05.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Cabinet dore Marie-Antoinette Versailles",
+      "creator": "Myrabella",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cabinet_dore_Marie-Antoinette_Versailles.jpg"
+     },
+     "checksum": "12da646e92564f93591a54b6e6cdabc2a4a9e26aa0a11a22345a4d21d7295aea"
+    },
+    {
+     "id": "cozy-06",
+     "number": 96,
+     "title": "Chateau Versailles petit appartement Reine",
+     "image": "classic/cozy/06.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Chateau Versailles petit appartement Reine salle de bains Rd",
+      "creator": "Myrabella",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chateau_Versailles_petit_appartement_Reine_salle_de_bains_RdC.jpg"
+     },
+     "checksum": "3d61e2c9a8fc4fa77d76fa55d2c4726e038ff46445803eef1bcc34143263aa6f"
+    },
+    {
+     "id": "cozy-07",
+     "number": 97,
+     "title": "Exeter (Devon, UK), Quay -- 2013 -- 5",
+     "image": "classic/cozy/07.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Exeter (Devon, UK), Quay -- 2013 -- 5",
+      "creator": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Exeter_(Devon,_UK),_Quay_--_2013_--_5.jpg"
+     },
+     "checksum": "a390cf866ab03e9715c9d09d18c6c78bf179a85b75ea7c387ae5db7869270d5e"
+    },
+    {
+     "id": "cozy-08",
+     "number": 98,
+     "title": "Armchair, Eastern Massachusetts or coastal New",
+     "image": "classic/cozy/08.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Armchair, Eastern Massachusetts or coastal New Hampshire, c.",
+      "creator": "Daderot",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Armchair,_Eastern_Massachusetts_or_coastal_New_Hampshire,_c._1740-1760,_maple,_rush_-_Dallas_Museum_of_Art_-_DSC04750.jpg"
+     },
+     "checksum": "29ca4f8c507b706c37c380f222f944552a406ea03f7bbbdbbdba3cfdf75918f4"
+    },
+    {
+     "id": "cozy-09",
+     "number": 99,
+     "title": "Cabinet, Lima, Peru, c. 1680-1700, mahogany,",
+     "image": "classic/cozy/09.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Cabinet, Lima, Peru, c. 1680-1700, mahogany, mother-of-pearl",
+      "creator": "Daderot",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Cabinet,_Lima,_Peru,_c._1680-1700,_mahogany,_mother-of-pearl,_ivory,_tortoiseshell_-_Dallas_Museum_of_Art_-_DSC04729.jpg"
+     },
+     "checksum": "529f70801f794226333e860f4159d8c0eed50c76329b170dc9586f850c3776c9"
+    },
+    {
+     "id": "cozy-10",
+     "number": 100,
+     "title": "Back stool, Newport, Rhode Island, 1730-1750,",
+     "image": "classic/cozy/10.jpg",
+     "pieceCount": 144,
+     "rows": 12,
+     "columns": 12,
+     "license": {
+      "title": "Back stool, Newport, Rhode Island, 1730-1750, American black",
+      "creator": "Daderot",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_stool,_Newport,_Rhode_Island,_1730-1750,_American_black_walnut,_soft_maple,_eastern_white_pine,_replacement_silk_upholstery_-_Dallas_Museum_of_Art_-_DSC04907.jpg"
+     },
+     "checksum": "34481b155a971381039fb3e7f2b31a03e5dfe8a50c2005da9f06054cd391c6c2"
+    }
+   ]
+  }
+ ]
+}

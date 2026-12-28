@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+**/build/
+.kotlin/
+
+# Local configuration (machine specific)
+local.properties
+
+# IDE
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Content build cache
+tools/.cache/
+__pycache__/
+
+# Signing (never commit)
+*.jks
+*.keystore
+keystore.properties
