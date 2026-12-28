@@ -220,7 +220,7 @@ private fun LevelTileCard(tile: LevelTile, onClick: () -> Unit) {
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_cutout_lock),
+                            painter = painterResource(R.drawable.ic_lock),
                             contentDescription = null,
                             modifier = Modifier.size(36.dp),
                             tint = Color.Unspecified,

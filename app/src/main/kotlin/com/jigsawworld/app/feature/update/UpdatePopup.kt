@@ -68,9 +68,9 @@ fun UpdatePopupCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_cutout_mascot),
+                painter = painterResource(R.drawable.ic_launcher_foreground),
                 contentDescription = null,
-                modifier = Modifier.size(72.dp),
+                modifier = Modifier.size(104.dp),
             )
             Text(
                 text = stringResource(R.string.update_available_title),

@@ -33,11 +33,15 @@ import com.jigsawworld.app.ui.theme.JigsawColors
 
 /** Candy Arcade (direction B) shared pieces: gradient world, HUD pills, chunky buttons. */
 
+// Multi-stop blend so purple -> pink -> blue has no visible band transitions.
 val CandyGradient = Brush.verticalGradient(
-    colors = listOf(
-        JigsawColors.CandyPurple,
-        JigsawColors.CandyPink,
-        JigsawColors.CandyBlue,
+    colorStops = arrayOf(
+        0.0f to JigsawColors.CandyPurple,
+        0.22f to Color(0xFF9C27C8),
+        0.42f to JigsawColors.CandyPink,
+        0.62f to Color(0xFFB0309E),
+        0.82f to Color(0xFF6A3DF0),
+        1.0f to JigsawColors.CandyBlue,
     ),
 )
 
@@ -157,20 +161,24 @@ fun ChunkyButton(
                     )
                 }
             }
-            Text(text = "›", color = contentColor, fontSize = 34.sp, fontWeight = FontWeight.Black)
         }
     }
 }
 
 /** Chunky progress bar with a white track, as in the B prototype. */
 @Composable
-fun CandyProgress(fraction: Float, modifier: Modifier = Modifier, fill: Color = JigsawColors.CandyYellow) {
+fun CandyProgress(
+    fraction: Float,
+    modifier: Modifier = Modifier,
+    fill: Color = JigsawColors.CandyYellow,
+    track: Color = Color.White.copy(alpha = 0.9f),
+) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(10.dp)
             .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.55f)),
+            .background(track),
     ) {
         Box(
             Modifier

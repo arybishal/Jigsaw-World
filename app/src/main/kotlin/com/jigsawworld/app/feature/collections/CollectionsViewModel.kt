@@ -29,6 +29,8 @@ data class CollectionCard(
     val maxStars: Int = 30,
     val previousShortTitle: String = "",
     val index: Int = 0,
+    val unlockDone: Int = 0,
+    val unlockRequired: Int = LevelUnlockRules.LEVELS_TO_OPEN_NEXT_COLLECTION,
 )
 
 data class CollectionsUiState(
@@ -73,9 +75,9 @@ class CollectionsViewModel(application: Application) : AndroidViewModel(applicat
         val completedIds = progress.keys
         val unlocked = LevelUnlockRules.isCollectionUnlocked(catalog, collection, completedIds)
         val previous = catalog.collections.getOrNull(index - 1)
+        val unlockDone = previous?.levels?.count { it.id in completedIds } ?: 0
         val needed = if (unlocked) 0 else {
-            val done = previous?.levels?.count { it.id in completedIds } ?: 0
-            (LevelUnlockRules.LEVELS_TO_OPEN_NEXT_COLLECTION - done).coerceAtLeast(0)
+            (LevelUnlockRules.LEVELS_TO_OPEN_NEXT_COLLECTION - unlockDone).coerceAtLeast(0)
         }
         return CollectionCard(
             id = collection.id,
@@ -90,6 +92,7 @@ class CollectionsViewModel(application: Application) : AndroidViewModel(applicat
             maxStars = collection.levels.size * 3,
             previousShortTitle = previous?.title?.substringBefore(" &") ?: "",
             index = index,
+            unlockDone = unlockDone.coerceAtMost(LevelUnlockRules.LEVELS_TO_OPEN_NEXT_COLLECTION),
         )
     }
 }

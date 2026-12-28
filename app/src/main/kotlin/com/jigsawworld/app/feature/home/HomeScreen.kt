@@ -93,36 +93,40 @@ fun HomeScreen(
                 .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Title row: title + music toggle + settings gear (only Settings entry).
-            // No mascot here: the character lives in the game artwork, not duplicated.
+            // Title row: clean mascot + title + music toggle + settings gear.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                Image(
+                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                    contentDescription = null,
+                    modifier = Modifier.size(64.dp),
+                )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Jigsaw",
                         color = Color.White,
-                        fontSize = 34.sp,
+                        fontSize = 30.sp,
                         fontWeight = FontWeight.Black,
-                        lineHeight = 34.sp,
+                        lineHeight = 30.sp,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
                         text = "WORLD!",
                         color = JigsawColors.CandyYellow,
-                        fontSize = 34.sp,
+                        fontSize = 30.sp,
                         fontWeight = FontWeight.Black,
-                        lineHeight = 34.sp,
+                        lineHeight = 30.sp,
                     )
                 }
                 // Quick music toggle, same setting/store as Settings.
                 Box(
                     modifier = Modifier
-                        .size(52.dp)
+                        .size(48.dp)
                         .shadow(6.dp, RoundedCornerShape(16.dp))
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color.White)
+                        .background(JigsawColors.CandyYellow)
                         .clickable {
                             soundManager.setMusicEnabled(!soundSettings.musicEnabled)
                         }
@@ -144,7 +148,7 @@ fun HomeScreen(
                 }
                 Box(
                     modifier = Modifier
-                        .size(52.dp)
+                        .size(48.dp)
                         .shadow(6.dp, RoundedCornerShape(16.dp))
                         .clip(RoundedCornerShape(16.dp))
                         .background(JigsawColors.CandyYellow)
@@ -233,7 +237,6 @@ fun HomeScreen(
                             text = stringResource(
                                 if (state.playIsResume) R.string.home_hero_continue
                                 else R.string.home_hero_next,
-                                state.playLabel,
                             ),
                             color = Color.White,
                             fontWeight = FontWeight.ExtraBold,
@@ -381,7 +384,7 @@ fun HomeScreen(
                 }
             }
             // Clearance so the last row scrolls fully above the floating dock.
-            Spacer(Modifier.height(104.dp))
+            Spacer(Modifier.height(112.dp))
         }
     }
 }
@@ -464,7 +467,7 @@ private fun HomeWorldCard(collection: HomeCollection, onClick: () -> Unit) {
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.ic_cutout_lock),
+                        painter = painterResource(R.drawable.ic_lock),
                         contentDescription = stringResource(R.string.level_state_locked),
                         modifier = Modifier.fillMaxSize(),
                     )

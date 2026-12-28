@@ -79,6 +79,7 @@ fun JigsawWorldApp() {
 
     val candyRoute = currentRoute == TopLevelDestination.Home.route ||
         currentRoute == TopLevelDestination.Collections.route ||
+        currentRoute == TopLevelDestination.Achievements.route ||
         currentRoute == Routes.SETTINGS
     // Dark gradient routes get light status/navigation icons; light
     // screens keep dark icons. Bars are transparent (edge-to-edge),

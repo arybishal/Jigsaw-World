@@ -457,7 +457,7 @@ private fun DailyDayCard(day: DailyCalendarDay, onClick: () -> Unit) {
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_cutout_lock),
+                        painter = painterResource(R.drawable.ic_lock),
                         contentDescription = stringResource(R.string.daily_locked),
                         tint = Color.Unspecified,
                         modifier = Modifier.fillMaxSize(),
