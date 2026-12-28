@@ -10,7 +10,6 @@ import androidx.lifecycle.viewModelScope
 import com.jigsawworld.app.JigsawApplication
 import com.jigsawworld.app.R
 import com.jigsawworld.app.audio.AmbienceTrack
-import com.jigsawworld.app.audio.MusicTrack
 import com.jigsawworld.app.audio.SoundEffect
 import com.jigsawworld.app.audio.SoundPolicy
 import com.jigsawworld.app.data.catalog.ClassicLevel
@@ -245,16 +244,9 @@ class GameplayViewModel(
                     )
                 }
                 if (restored.status == SessionStatus.ACTIVE) startTicker()
-                // Music/ambience for this puzzle: Boss levels get the boss
-                // track, daily gets daily music, classic collections get
-                // their soft ambience under the gameplay music.
-                sound.setMusicTrack(
-                    when {
-                        dailySpec != null -> MusicTrack.DAILY
-                        activeConfig.grid.pieceCount >= 400 -> MusicTrack.BOSS
-                        else -> MusicTrack.GAMEPLAY
-                    },
-                )
+                // The one BGM keeps playing unchanged in every puzzle
+                // (classic, boss, daily, custom); classic collections get
+                // their soft ambience under it.
                 sound.setAmbience(
                     SoundPolicy.ambienceForCollection(classicLevel?.collectionId),
                 )

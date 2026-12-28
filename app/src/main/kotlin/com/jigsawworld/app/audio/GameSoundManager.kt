@@ -23,9 +23,9 @@ import kotlinx.coroutines.flow.asStateFlow
  *   own volume/priority and a per-effect throttle from [SoundPolicy] so
  *   rapid taps/drags cannot stack the same sound. An effect tapped before
  *   its sample finished loading is dropped, never queued late.
- * - Background music is one looping [MediaPlayer] at low volume. The
- *   desired track follows the navigation route; asking for the track that
- *   is already playing never restarts it.
+ * - Background music is one looping [MediaPlayer] at low volume playing
+ *   the single BGM (bgm_music) on every screen; it never switches or
+ *   restarts when moving between screens.
  * - Music only plays while the app is in the foreground, music is enabled
  *   in Settings, and audio focus is granted. Transient focus loss pauses,
  *   "can duck" loss lowers the volume, permanent loss pauses until the app
@@ -33,8 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * - SFX play OVER the music: the SoundPool and the music MediaPlayer are
  *   fully independent, and nothing in-game (effects, completion sequence,
  *   pause overlay, ambience) pauses, ducks, or restarts the BGM. Only the
- *   Music toggle, backgrounding, external audio-focus loss, or a track
- *   context switch (home/daily/boss/gameplay) can stop it.
+ *   Music toggle, backgrounding, or external audio-focus loss can stop it.
  * - Settings toggles apply immediately and persist off the main thread.
  *
  * All public methods are safe to call from any thread.
@@ -70,8 +69,6 @@ class GameSoundManager(
 
     // --- Background music --------------------------------------------------
     private var musicPlayer: MediaPlayer? = null
-    private var currentTrack: MusicTrack? = null
-    private var desiredTrack: MusicTrack = MusicTrack.HOME
     private var ambiencePlayer: MediaPlayer? = null
     private var currentAmbience: AmbienceTrack = AmbienceTrack.NONE
     private var desiredAmbience: AmbienceTrack = AmbienceTrack.NONE
@@ -146,15 +143,7 @@ class GameSoundManager(
 
     fun playWrong() = play(SoundEffect.WRONG)
 
-    /** Route changed: switch the desired music track (no restart if same). */
-    @Synchronized
-    fun setMusicTrack(track: MusicTrack) {
-        if (released) return
-        desiredTrack = track
-        updateMusicLocked(allowFocusRequest = false)
-    }
-
-    /** Collection ambience under gameplay music (NONE stops it). */
+    /** Collection ambience under the music during gameplay (NONE stops it). */
     @Synchronized
     fun setAmbience(track: AmbienceTrack) {
         if (released) return
@@ -214,7 +203,6 @@ class GameSoundManager(
             player.release()
         }
         musicPlayer = null
-        currentTrack = null
         ambiencePlayer?.let { player ->
             runCatching { player.stop() }
             player.release()
@@ -232,8 +220,8 @@ class GameSoundManager(
 
     /**
      * Single place that decides whether music should be audible right now:
-     * foreground + enabled + focus granted. Creates/swaps the player only
-     * when the desired track actually changed.
+     * foreground + enabled + focus granted. Creates the player once; the
+     * one BGM then loops across every screen without restarting.
      */
     private fun updateMusicLocked(allowFocusRequest: Boolean) {
         if (released) return
@@ -255,22 +243,10 @@ class GameSoundManager(
             }
             return
         }
-        if (musicPlayer == null || currentTrack != desiredTrack) {
-            musicPlayer?.let { player ->
-                runCatching { player.stop() }
-                player.release()
-            }
-            musicPlayer = null
-            currentTrack = null
-            val resId = when (desiredTrack) {
-                MusicTrack.HOME -> R.raw.bgm_home
-                MusicTrack.GAMEPLAY -> R.raw.bgm_gameplay
-                MusicTrack.BOSS -> R.raw.bgm_boss
-                MusicTrack.DAILY -> R.raw.bgm_daily
-            }
+        if (musicPlayer == null) {
             val player = MediaPlayer.create(
                 appContext,
-                resId,
+                R.raw.bgm_music,
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_GAME)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
@@ -282,14 +258,12 @@ class GameSoundManager(
                 synchronized(this) {
                     if (musicPlayer === failed) {
                         musicPlayer = null
-                        currentTrack = null
                     }
                 }
                 runCatching { failed.release() }
                 true
             }
             musicPlayer = player
-            currentTrack = desiredTrack
         }
         // Ambience: second looping player, only in gameplay collections.
         if (desiredAmbience == AmbienceTrack.NONE) {

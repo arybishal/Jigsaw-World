@@ -2002,14 +2002,21 @@ private fun CompletionPanel(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 if (image != null) {
+                    // Full picture, never cropped: Fit inside a box shaped
+                    // like the bitmap itself (coerced so a portrait custom
+                    // photo cannot overflow the card; any letterbox area
+                    // shows the soft background, not a cut-off image).
+                    val imageAspect = (image.width.toFloat() / image.height.toFloat())
+                        .coerceIn(0.75f, 1.6f)
                     Image(
                         bitmap = image,
                         contentDescription = null,
-                        contentScale = ContentScale.Crop,
+                        contentScale = ContentScale.Fit,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .aspectRatio(4f / 3f)
-                            .clip(RoundedCornerShape(JigsawRadii.Small)),
+                            .aspectRatio(imageAspect)
+                            .clip(RoundedCornerShape(JigsawRadii.Small))
+                            .background(JigsawColors.CandyCream),
                     )
                 }
                 CompletionStars(stars = state.stars)

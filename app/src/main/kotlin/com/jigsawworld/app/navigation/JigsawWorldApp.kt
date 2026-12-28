@@ -36,7 +36,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.jigsawworld.app.JigsawApplication
 import com.jigsawworld.app.audio.AmbienceTrack
-import com.jigsawworld.app.audio.MusicTrack
 import com.jigsawworld.app.audio.SoundPolicy
 import com.jigsawworld.app.feature.update.UpdateChecker
 import com.jigsawworld.app.feature.update.UpdateInfo
@@ -53,14 +52,11 @@ fun JigsawWorldApp() {
     val soundManager = (context.applicationContext as JigsawApplication).container.soundManager
     var pendingUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
 
-    // Music follows the route: gameplay routes get the gameplay track,
-    // everything else (incl. the daily menu and Settings) the home track.
+    // One BGM plays on every screen and never switches/restarts, so
+    // routes do not touch the music. Ambience is gameplay-only; the
+    // gameplay screen sets its own, and it stops on every other route.
     LaunchedEffect(currentRoute) {
-        val track = SoundPolicy.trackForRoute(currentRoute)
-        soundManager.setMusicTrack(track)
-        // Ambience is gameplay-only; the gameplay screen sets its own.
-        // Boss track is chosen by the gameplay ViewModel after load.
-        if (track == MusicTrack.HOME || track == MusicTrack.DAILY) {
+        if (!SoundPolicy.isGameplayRoute(currentRoute)) {
             soundManager.setAmbience(AmbienceTrack.NONE)
         }
     }

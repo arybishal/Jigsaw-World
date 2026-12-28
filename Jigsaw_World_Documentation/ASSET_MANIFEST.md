@@ -30,8 +30,7 @@ Location: `app/src/main/res/raw/`. Format: OGG (the compressed versions from the
 
 | Local file | Use |
 |---|---|
-| `bgm_home.ogg` | Home music loop, 26 s |
-| `bgm_gameplay.ogg` | Gameplay music loop, 29.5 s |
+| `bgm_music.ogg` | The one BGM loop on every screen (Bishal's Bgm_Music, loop-trimmed) |
 | `sfx_button.ogg` | Button tap |
 | `sfx_pickup.ogg` | Piece picked from tray |
 | `sfx_snap.ogg` | Piece snaps into place |

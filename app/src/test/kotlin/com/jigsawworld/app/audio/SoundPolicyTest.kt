@@ -8,24 +8,26 @@ import org.junit.Test
 class SoundPolicyTest {
 
     @Test
-    fun `gameplay routes use gameplay music`() {
-        assertEquals(MusicTrack.GAMEPLAY, SoundPolicy.trackForRoute("gameplay/{levelId}"))
-        assertEquals(MusicTrack.GAMEPLAY, SoundPolicy.trackForRoute("custom_play/{customPuzzleId}"))
-        assertEquals(MusicTrack.DAILY, SoundPolicy.trackForRoute("daily_play"))
-        assertEquals(MusicTrack.DAILY, SoundPolicy.trackForRoute("daily_play/{levelId}"))
-        assertEquals(MusicTrack.DAILY, SoundPolicy.trackForRoute("daily"))
+    fun `only puzzle screens are gameplay routes for ambience`() {
+        // Music is a single track on every screen (no per-route track);
+        // the route only scopes collection ambience.
+        assertTrue(SoundPolicy.isGameplayRoute("gameplay/{levelId}"))
+        assertTrue(SoundPolicy.isGameplayRoute("gameplay/animals-01"))
+        assertTrue(SoundPolicy.isGameplayRoute("custom_play/{customPuzzleId}"))
+        assertTrue(SoundPolicy.isGameplayRoute("custom_play/abc"))
     }
 
     @Test
-    fun `menu routes use home music including daily menu and settings`() {
+    fun `menu and daily routes are not gameplay routes`() {
         for (route in listOf(
             "home", "collections", "collection/{collectionId}",
             "my_photos", "gallery", "achievements", "settings",
+            "daily", "daily_play", "daily_play/{levelId}",
+            "something_unknown",
         )) {
-            assertEquals(route, MusicTrack.HOME, SoundPolicy.trackForRoute(route))
+            assertFalse(route, SoundPolicy.isGameplayRoute(route))
         }
-        assertEquals(MusicTrack.HOME, SoundPolicy.trackForRoute(null))
-        assertEquals(MusicTrack.HOME, SoundPolicy.trackForRoute("something_unknown"))
+        assertFalse(SoundPolicy.isGameplayRoute(null))
     }
 
     @Test

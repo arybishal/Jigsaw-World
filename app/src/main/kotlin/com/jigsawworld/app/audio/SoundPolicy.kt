@@ -1,9 +1,13 @@
 package com.jigsawworld.app.audio
 
-/** The two looping background-music tracks. */
-enum class MusicTrack { HOME, GAMEPLAY, BOSS, DAILY }
+/**
+ * Background music is a single loop (res/raw/bgm_music.ogg, Bishal's
+ * Bgm_Music) on every screen — home, collections, gameplay, boss, daily,
+ * custom photos, settings. There is no per-route track and the music
+ * never switches or restarts when moving between screens.
+ */
 
-/** Soft collection ambience loops under gameplay music. */
+/** Soft collection ambience loops under the music during gameplay. */
 enum class AmbienceTrack { NONE, NATURE, OCEAN, CITY, MOUNTAIN, GARDEN, ANIMALS }
 
 /** Every short sound effect shipped in res/raw (sfx_*). */
@@ -35,27 +39,24 @@ enum class SoundEffect {
 data class TimedSound(val effect: SoundEffect, val delayMillis: Long)
 
 /**
- * Pure sound decisions (no Android dependency, unit-tested): which music a
- * navigation route wants, how often an effect may repeat, and the order /
- * timing of the puzzle-completion celebration.
+ * Pure sound decisions (no Android dependency, unit-tested): whether a
+ * navigation route is a gameplay screen (ambience scope), how often an
+ * effect may repeat, and the order / timing of the puzzle-completion
+ * celebration. Music itself is one track everywhere; see above.
  */
 object SoundPolicy {
 
     /**
-     * Gameplay routes get the gameplay track; everything else (home,
-     * collections, collection detail, daily menu, my photos, gallery,
-     * achievements, settings, unknown/null during start-up) gets home music.
-     * Note "daily" (the menu) is home music; only "daily_play" is gameplay.
+     * True only on actual puzzle screens (classic gameplay and custom
+     * photos), where collection ambience may play under the music.
+     * Everywhere else — home, collections, daily menu AND daily play,
+     * my photos, gallery, achievements, settings, unknown/null during
+     * start-up — ambience stops. (Daily play has no collection ambience,
+     * matching the previous behaviour.)
      */
-    fun trackForRoute(route: String?): MusicTrack = when {
-        route == null -> MusicTrack.HOME
-        route == "daily" || route == "daily_play" || route.startsWith("daily_play/") ->
-            MusicTrack.DAILY
-        route.startsWith("gameplay/") || route == "gameplay/{levelId}" -> MusicTrack.GAMEPLAY
-        route.startsWith("custom_play/") || route == "custom_play/{customPuzzleId}" ->
-            MusicTrack.GAMEPLAY
-        else -> MusicTrack.HOME
-    }
+    fun isGameplayRoute(route: String?): Boolean = route != null &&
+        (route.startsWith("gameplay/") || route == "gameplay/{levelId}" ||
+            route.startsWith("custom_play/") || route == "custom_play/{customPuzzleId}")
 
     /**
      * Minimum gap between two plays of the same effect. Fast repeatable
